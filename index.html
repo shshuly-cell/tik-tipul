@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e5a56">
+<meta name="robots" content="index, follow">
+<meta name="description" content="תיק טיפול: מערכת רשומות מוצפנת למטפלים. סיכומי פגישות, תשלומים, תמלול וניתוח, נעולה בקוד אישי שרק המטפל יודע.">
+<meta name="google" content="notranslate">
+<meta property="og:title" content="תיק טיפול - מערכת רשומות מוצפנת למטפלים">
+<meta property="og:description" content="סיכומי פגישות, תשלומים ותיקי מטופלים במקום אחד, מוצפנים בקוד אישי.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<title>תיק טיפול - מערכת רשומות מוצפנת למטפלים</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f6,#0c1413);--surf:light-dark(#ffffff,#13201f);--ink:light-dark(#11201f,#e6efed);--soft:light-dark(#5d6e6c,#9bb0ad);--line:light-dark(#dfe7e5,#233533);--panel:light-dark(#ebf2f0,#182826);
+--brand:light-dark(#0e5a56,#2a8f87);--brand2:light-dark(#0a4643,#1f716b);--brandSoft:light-dark(#dcefec,#173a37);--onBrand:#ffffff;
+--acc:#f2c65a;--accInk:#2b2100;--bad:light-dark(#b3261e,#ff8f86);--badSoft:light-dark(#fbe7e5,#3a1d1b);--good:light-dark(#1b7547,#7fd8a3);--goodSoft:light-dark(#e1f3e8,#16342a);
+--sh:0 1px 2px rgba(10,30,28,.05),0 4px 14px rgba(10,30,28,.06);--r:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3{line-height:1.15;margin:0;font-family:Rubik,Heebo,sans-serif}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surf);font-size:16px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;color:var(--soft)}
+label>input,label>select,label>textarea{margin-top:6px;color:var(--ink);font-weight:400}
+button{min-height:46px;padding:9px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,transform .1s,box-shadow .15s}
+button:active{transform:scale(.98)}
+button:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.pri{background:var(--brand);color:var(--onBrand);border-color:var(--brand);box-shadow:0 2px 8px color-mix(in srgb,var(--brand) 30%,transparent)}
+button.pri:hover{background:var(--brand2);border-color:var(--brand2)}
+button.acc{background:var(--acc);color:var(--accInk);border-color:var(--acc);box-shadow:0 2px 8px rgba(242,198,90,.35)}
+button.link{border:0;background:none;padding:6px 4px;color:var(--brand);min-height:40px}
+button.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+button.pri.danger{background:var(--bad);color:#fff;border-color:var(--bad);box-shadow:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 130px}
+.muted{color:var(--soft)}.small{font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.hidden{display:none!important}
+/* lock */
+#lock{min-height:100vh;display:grid;place-items:center;padding:28px 20px;background:radial-gradient(120% 80% at 50% 0%,#17716b 0%,#0b3f3c 55%,#082f2d 100%);color:#fff}
+#lock .box{width:min(440px,100%);text-align:center}
+#lock h1{font-size:40px;font-weight:700;margin-bottom:6px;letter-spacing:-.5px}
+#lock .lead{font-size:17px;opacity:.9;margin:0 0 20px;line-height:1.5}
+#lock form{text-align:start}
+#lock label{color:rgba(255,255,255,.88)}
+#lock input:not([type=checkbox]){background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28);color:#fff;font-size:24px;letter-spacing:6px;text-align:center;min-height:56px}
+#lock input.txt{font-size:15px;letter-spacing:0;text-align:start}
+#lock textarea{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28);color:#fff;font-size:13px;min-height:100px;direction:ltr;text-align:left}
+#lock input:focus,#lock textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(242,198,90,.25)}
+#lock button.acc{width:100%;margin-top:14px;font-size:17px;min-height:52px}
+#lock button.ghostb{width:100%;margin-top:10px;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+#lock button.ghostb:hover{background:rgba(255,255,255,.18)}
+#lock .err{color:#ffc9c3;min-height:22px;margin-top:10px;text-align:center;font-size:15px}
+#lock .okm{color:#9ff0c2;margin-top:8px;font-size:15px;text-align:center}
+#lock .keyart{width:80px;height:80px;border-radius:24px;background:var(--acc);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#lock .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:400;font-size:14px;color:rgba(255,255,255,.9)}
+#lock .chk input{width:22px;min-height:22px;margin-top:2px;flex:none;accent-color:var(--acc)}
+#lock .steps{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
+#lock .steps span{width:28px;height:6px;border-radius:99px;background:rgba(255,255,255,.22)}
+#lock .steps span.on{background:var(--acc)}
+#lock a{color:var(--acc)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;direction:ltr}
+.pad button{min-height:60px;font-size:25px;font-weight:500;border-radius:50px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff}
+.pad button:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
+.pad .ghost{visibility:hidden}
+@media(hover:hover) and (pointer:fine){.pad{display:none}}
+/* header */
+header.top{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--onBrand);box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header.top .in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;flex:1}
+.brand .logo{width:38px;height:38px;border-radius:12px;background:var(--acc);display:grid;place-items:center;color:#0b3f3c;flex:none}
+header.top h1{font-size:20px;font-weight:700}
+.modepill{font-size:12px;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 10px;white-space:nowrap}
+header.top button{background:rgba(255,255,255,.1);color:inherit;border-color:rgba(255,255,255,.2);min-height:42px;padding:8px 12px}
+header.top button:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
+@media(max-width:600px){header.top button span,.modepill{display:none}header.top button{padding:8px 10px}}
+/* search & tabs */
+.search{position:relative;margin-top:18px}
+.search input{padding-inline-start:46px;font-size:17px;min-height:52px;border-radius:14px;background:var(--surf);box-shadow:var(--sh);border-color:transparent}
+.search svg{position:absolute;inset-inline-start:15px;top:16px;opacity:.5}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;margin:16px 0 14px;background:var(--panel);border-radius:14px;scrollbar-width:none;width:max-content;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:transparent;min-height:40px;padding:6px 14px;border-radius:10px;color:var(--soft);box-shadow:none;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--surf);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tabs .n{font-size:12px;background:var(--line);color:var(--soft);border-radius:999px;padding:0 7px;min-width:22px}
+.tabs button[aria-selected=true] .n{background:var(--brandSoft);color:var(--brand)}
+/* cards */
+.card{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--surf);margin-bottom:10px;display:block;width:100%;text-align:start;font-weight:400;box-shadow:var(--sh)}
+button.card{display:flex;align-items:stretch;justify-content:flex-start;gap:14px}
+button.card:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line));box-shadow:0 4px 18px rgba(10,30,28,.1)}
+.card .t{font-weight:700;font-size:18px;color:var(--ink)}
+.card .s{color:var(--soft);font-size:14px}
+.cm{flex:1;display:flex;flex-direction:column;gap:2px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.pgrid .card{margin:0;align-items:center}
+.av{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:17px;background:var(--brandSoft);color:var(--brand)}
+.av.big{width:68px;height:68px;font-size:24px;background:var(--acc);color:var(--accInk)}
+.dt{flex:none;width:62px;border-radius:12px;background:var(--brandSoft);color:var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;line-height:1.1}
+.dt b{font-size:24px;font-family:Rubik,Heebo,sans-serif}
+.dt span{font-size:13px;font-weight:600}
+.dt i{font-style:normal;font-size:12px;opacity:.8}
+.dt .yy{font-size:12px;font-weight:700;opacity:.85}
+.sbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.chip{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip .n{opacity:.7;font-weight:400;margin-inline-start:4px}
+details.yr{margin:0 0 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surf)}
+details.yr>summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+details.yr>summary::-webkit-details-marker{display:none}
+details.yr>summary::after{content:'▾';opacity:.6}details.yr:not([open])>summary::after{content:'◂'}
+details.yr[open]>summary{border-bottom:1px solid var(--line)}
+.yb{padding:10px 10px 2px}
+.mh{margin:6px 4px 8px;font-size:14px;color:var(--soft);font-weight:700;position:sticky;top:0;background:var(--surf);padding:4px 0;z-index:1}
+button.card.cmp{padding:9px 12px;margin-bottom:6px;gap:10px;align-items:center;box-shadow:none}
+.cmp .cd{flex:none;min-width:86px;font-weight:700;font-size:14px}
+.cmp .cx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:14px}
+.dt.plan{background:color-mix(in srgb,var(--acc) 40%,var(--surf));color:var(--accInk)}
+.dt.time b{font-size:19px}
+.badge{display:inline-flex;align-items:center;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--panel);color:var(--soft);white-space:nowrap}
+.badge.done{background:var(--goodSoft);color:var(--good)}
+.badge.plan{background:color-mix(in srgb,var(--acc) 45%,transparent);color:light-dark(#5a4300,#f6dc8e)}
+.badge.bad{background:var(--badSoft);color:var(--bad)}
+.prev{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);margin-top:6px;white-space:pre-line;font-size:15px;opacity:.92}
+.empty{padding:36px 20px;text-align:center;color:var(--soft);border:2px dashed var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--surf) 60%,transparent)}
+.day{margin:22px 0 10px;font-size:17px;color:var(--brand);font-weight:700}
+.fab{position:fixed;bottom:24px;inset-inline-start:24px;min-height:60px;padding:0 22px 0 20px;border-radius:20px;background:var(--acc);color:var(--accInk);border:0;font-size:17px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:6;gap:8px}
+.fab svg{width:24px;height:24px}
+@media(max-width:700px){.fab{width:60px;padding:0}.fab span{display:none}}
+.banner{background:color-mix(in srgb,var(--acc) 26%,var(--surf));border:1px solid color-mix(in srgb,var(--acc) 65%,transparent);border-radius:var(--r);padding:12px 16px;margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner b{flex:1;min-width:200px;font-size:15px}
+/* patient hero */
+.hero{margin:14px 0 4px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--onBrand);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.hero .top{display:flex;gap:16px;align-items:center}
+.hero h2{font-size:clamp(24px,5vw,34px);font-weight:700}
+.hero .meta{opacity:.88;margin-top:4px;font-size:15px}
+.hero .acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .acts2 button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.hero .acts2 button:hover{background:rgba(255,255,255,.2)}
+.hero .acts2 button.acc{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.back{margin-top:12px;display:inline-flex}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 16px}
+.fig{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.fig .n{font-size:clamp(19px,4.5vw,28px);font-weight:700;font-family:Rubik,Heebo,sans-serif}
+.fig.key{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.fig .l{font-size:13px;opacity:.82}
+.tbl{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:11px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--panel)}
+th{font-size:13px;color:var(--soft);font-weight:600;background:var(--panel)}
+dl.det{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:0;margin:0;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+dl.det dt,dl.det dd{padding:12px 16px;border-bottom:1px solid var(--line);margin:0}
+dl.det dt{color:var(--soft);font-weight:600;background:var(--panel)}
+dl.det dd{white-space:pre-line}
+mark{background:var(--acc);color:var(--accInk);border-radius:4px;padding:0 3px}
+.hit{border-inline-start:4px solid var(--acc)}
+button.card.hit{flex-direction:column;gap:4px}
+.sec{display:flex;align-items:center;gap:10px;margin:20px 0 10px}
+.sec h3{font-size:19px;flex:1}
+/* analysis card */
+.anBox{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.anText{white-space:pre-line;line-height:1.75;font-size:16px}
+.anMeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:13px;color:var(--soft)}
+/* modal */
+#ov,#ov2{position:fixed;inset:0;background:rgba(6,20,19,.55);backdrop-filter:blur(3px);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#ov2{z-index:25}
+#ov .sheet,#ov2 .sheet{position:relative;background:var(--surf);width:min(740px,100%);max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px 24px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:760px){#ov,#ov2{align-items:center}#ov .sheet,#ov2 .sheet{border-radius:24px;padding:26px 28px 28px}}
+#ov h3,#ov2 h3{font-size:23px;font-weight:700;margin:0 0 16px;padding-inline-end:48px}
+.x{position:absolute;top:14px;inset-inline-end:14px;width:42px;min-height:42px;padding:0;border-radius:50%;border:0;background:var(--panel)}
+#ov .stack>*+*{margin-top:14px}
+#ov .acts .done{font-size:1.05em;padding:12px 24px;flex:1 1 200px}
+.astat{align-self:center;font-size:.86em;color:var(--soft);min-width:90px}.astat.ok{color:var(--good)}.astat.bad{color:var(--bad);font-weight:600}
+#ov .acts,#ov2 .acts{position:sticky;bottom:-24px;background:var(--surf);padding:14px 0 6px;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:20px}
+#ov .acts .pri,#ov2 .acts .pri{flex:1}
+.files{list-style:none;padding:0;margin:8px 0 0}
+.files li{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--surf);flex-wrap:wrap}
+.files li span{flex:1;overflow-wrap:anywhere}
+.viewer img{max-width:100%;border-radius:12px}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;z-index:40;font-weight:600;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center}
+.pnote{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft);line-height:1.55}
+.pnote.warn{background:color-mix(in srgb,var(--acc) 22%,var(--surf));color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent)}
+.pnote.good{background:var(--goodSoft);color:var(--good)}
+input[type=file]{padding:10px;border-style:dashed}
+input[type=checkbox]{accent-color:var(--brand)}
+@media(max-width:600px){dl.det{grid-template-columns:1fr}dl.det dt{border-bottom:0;padding-bottom:2px}dl.det dd{padding-top:2px}.figs{gap:6px}.fig{padding:10px}.wrap{padding:0 14px 130px}}
+.tb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px;background:var(--panel);border-radius:12px 12px 0 0;border:1.5px solid var(--line);border-bottom:0}
+.tb button{min-height:38px;padding:4px 10px;border-radius:9px;border:0;background:var(--surf);font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.tb button.on{background:var(--bad);color:#fff}
+.tb .sp{flex:1}
+.tb+textarea{border-radius:0 0 12px 12px;margin-top:0}
+.live{min-height:22px;font-size:14px;color:var(--brand);padding:4px 2px}
+form.writing .nw{display:none!important}
+form.writing #s_summary{min-height:66vh}
+.sheet.wide{width:min(940px,100%)!important}
+details.box{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--surf)}
+details.box summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center;gap:8px}
+details.box[open] summary{margin-bottom:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--ink)}
+.chk input{width:22px;min-height:22px;flex:none;margin-top:3px}
+.prev b,.fmt b,.anText b{font-weight:700}
+audio{width:100%;margin-top:8px}
+.help .intro{background:var(--brandSoft);color:var(--brand);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-weight:500}
+.help details{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--surf);overflow:hidden}
+.help summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;font-weight:700;font-size:16px;min-height:50px}
+.help summary::-webkit-details-marker{display:none}
+.help summary .ic{width:34px;height:34px;border-radius:10px;background:var(--brandSoft);display:grid;place-items:center;font-size:17px;flex:none}
+.help summary::after{content:"‹";margin-inline-start:auto;color:var(--soft);font-size:22px;transition:transform .15s}
+.help details[open] summary::after{transform:rotate(-90deg)}
+.help details[open] summary{background:var(--panel)}
+.help .bd{padding:6px 18px 14px}
+.help .bd p{margin:8px 0}
+.help .bd ol,.help .bd ul{margin:6px 0;padding-inline-start:22px}
+.help .bd li{margin:5px 0}
+.help .tip{background:color-mix(in srgb,var(--acc) 25%,var(--surf));border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+.help kbd{font-family:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:13px;white-space:nowrap}
+.wizProg{display:flex;gap:6px;margin:-4px 0 16px}
+.wizProg span{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.wizProg span.on{background:var(--brand)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="lock">
+  <div class="box">
+    <div class="keyart" aria-hidden="true">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0b3f3c" stroke-width="2.2" stroke-linecap="round">
+        <rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/>
+        <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>
+        <circle cx="12" cy="15.6" r="1.4" fill="#0b3f3c"/>
+      </svg>
+    </div>
+    <h1>תיק טיפול</h1>
+    <div id="lockBody"><p class="lead">טוען…</p></div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <header class="top"><div class="in">
+    <div class="brand">
+      <span class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 13h6"/></svg></span>
+      <h1 id="hTitle">תיק טיפול</h1>
+      <span id="modePill" class="modepill"></span>
+    </div>
+    <button id="bHelp" aria-label="עזרה ומדריך הפעלה"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span>עזרה</span></button>
+    <button id="bSettings" aria-label="הגדרות וגיבוי"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>הגדרות</span></button>
+    <button id="bLock" aria-label="נעילה"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>נעילה</span></button>
+  </div></header>
+  <main class="wrap" id="main"></main>
+  <button class="fab" id="fab" aria-label="הוספת מטופלת"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>מטופלת חדשה</span></button>
+</div>
+
+<div id="ov" class="hidden" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div id="ov2" class="hidden" role="dialog" aria-modal="true"><div class="sheet" id="sheet2"></div></div>
+<div id="toast" class="hidden" role="status"></div>
+
+<script>
+{
+/* ===================== UTILITIES ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const te = new TextEncoder(), td = new TextDecoder();
+const ITER = 310000;
+const pad2 = n => String(n).padStart(2, '0');
+const uid8 = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const money = n => '₪' + (Math.round((+n || 0) * 100) / 100).toLocaleString('he-IL');
+function today() { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function nowTime() { const d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function fd(s, wd) { if (!s) return ''; const d = new Date(s + 'T00:00'); if (isNaN(d)) return esc(s); return d.toLocaleDateString('he-IL', wd ? {weekday:'long',day:'numeric',month:'numeric',year:'numeric'} : {day:'numeric',month:'numeric',year:'numeric'}); }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function toast(t, ms = 3000) { const e = $('#toast'); e.textContent = t; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hidden'), ms); }
+const plain = t => String(t || '').replace(/\*\*|==/g, '');
+function fmt(t) { return esc(t).replace(/\*\*([^\*\n]+?)\*\*/g, '<b>$1</b>').replace(/==([^=\n]+?)==/g, '<mark>$1</mark>'); }
+function initials(n) { const w = String(n || '').trim().split(/\s+/).filter(Boolean); return esc(((w[0] || '')[0] || '') + ((w[1] || '')[0] || '')); }
+function dateBlock(d, cls) { const x = new Date(d + 'T00:00'); if (!d || isNaN(x)) return '<div class="dt ' + (cls || '') + '"><b>—</b></div>'; return `<div class="dt ${cls || ''}"><b>${x.getDate()}</b><span>${x.toLocaleDateString('he-IL',{month:'short'})}</span><span class="yy">${x.getFullYear()}</span><i>${x.toLocaleDateString('he-IL',{weekday:'short'})}</i></div>`; }
+function downloadBlob(filename, data, mime) {
+  const blob = data instanceof Blob ? data : new Blob([data], {type: mime || 'application/octet-stream'});
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 2000);
+}
+
+/* ===================== STATE ===================== */
+const S = {
+  mode: 'local', // 'local' | 'cloud'
+  uid: 'local',
+  userEmail: '',
+  meta: {},
+  clinic: {},
+  vault: null,
+  key: null,
+  geminiKey: '',
+  P: new Map(),
+  I: new Map(),
+  view: 'home',
+  tab: 'active',
+  pid: null,
+  ptab: 'sessions',
+  fails: 0,
+  waitUntil: 0,
+  last: Date.now(),
+  urls: [],
+  fb: null, // {auth, db}
+  anCtx: '5'
+};
+const STATUS = {plan:'מתוכננת', done:'התקיימה', cancel:'בוטלה', late:'בוטלה מאוחר (בחיוב)', noshow:'לא הגיעה (בחיוב)'};
+const CHARGED = new Set(['done','late','noshow']);
+const TYPES = ['פרונטלי','זום','טלפון'];
+const METHODS = ['מזומן','העברה בנקאית','ביט / פייבוקס',"צ'ק",'אשראי','אחר'];
+const TEMPLATE = 'נושאים שעלו:\n\nהתערבויות:\n\nהתרשמות ומצב נפשי:\n\nהמשך הטיפול:\n';
+const IC = {
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  back:'<path d="M9 6l6 6-6 6"/>',
+  dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  arch:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/>',
+  unarch:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  cloud:'<path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6M9.5 13.5 12 11l2.5 2.5"/>',
+  up:'<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  fp:'<path d="M12 11a2 2 0 0 0-2 2v3a6 6 0 0 1-1 3.3M12 7a6 6 0 0 1 6 6v1a10 10 0 0 1-1 4.4M8 8.3A6 6 0 0 1 18 13M6 13a6 6 0 0 1 .4-2.2M14 13v2a9 9 0 0 1-.7 3.5"/>'
+};
+const ic = n => '<svg class="i" viewBox="0 0 24 24">' + IC[n] + '</svg>';
+
+/* ===================== CRYPTO (exact match to Claude clinic-records v1) ===================== */
+function b64(buf) { const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+function unb64(s) { const bin = atob(s); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; }
+async function kek(code, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations: iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function encBytes(key, bytes) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, bytes);
+  return {iv: b64(iv), ct: b64(ct)};
+}
+async function decBytes(key, o) { return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv: unb64(o.iv)}, key, unb64(o.ct))); }
+const encObj = (key, o) => encBytes(key, te.encode(JSON.stringify(o)));
+const decObj = async (key, o) => JSON.parse(td.decode(await decBytes(key, o)));
+const importDek = raw => crypto.subtle.importKey('raw', raw, {name:'AES-GCM'}, false, ['encrypt','decrypt']);
+async function rawFromVault(v, code) { const k = await kek(code, unb64(v.salt), v.iter); return decBytes(k, {iv: v.iv, ct: v.wk}); }
+async function makeVault(raw, code) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const k = await kek(code, salt, ITER);
+  const w = await encBytes(k, raw);
+  return {v:1, salt: b64(salt), iter: ITER, iv: w.iv, wk: w.ct, changed: Date.now()};
+}
+
+/* ===================== INDEXEDDB (local records + encrypted file blobs + bio key) ===================== */
+let _idb = null;
+function idb() {
+  if (_idb) return Promise.resolve(_idb);
+  return new Promise((res, rej) => {
+    const req = indexedDB.open('tik_tipul_db', 1);
+    req.onupgradeneeded = () => {
+      const d = req.result;
+      if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta');
+      if (!d.objectStoreNames.contains('patients')) d.createObjectStore('patients', {keyPath:'id'});
+      if (!d.objectStoreNames.contains('items')) d.createObjectStore('items', {keyPath:'id'});
+      if (!d.objectStoreNames.contains('blobs')) d.createObjectStore('blobs');
+      if (!d.objectStoreNames.contains('sec')) d.createObjectStore('sec');
+    };
+    req.onsuccess = () => { _idb = req.result; res(_idb); };
+    req.onerror = () => rej(req.error);
+  });
+}
+async function idbGet(store, key) { const d = await idb(); return new Promise((res, rej) => { const r = d.transaction(store).objectStore(store).get(key); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbPut(store, val, key) { const d = await idb(); return new Promise((res, rej) => { const tx = d.transaction(store, 'readwrite'); const os = tx.objectStore(store); key !== undefined ? os.put(val, key) : os.put(val); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+async function idbDel(store, key) { const d = await idb(); return new Promise((res, rej) => { const tx = d.transaction(store, 'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+async function idbAll(store) { const d = await idb(); return new Promise((res, rej) => { const r = d.transaction(store).objectStore(store).getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); }
+
+/* ===================== BIOMETRIC (WebAuthn PRF) ===================== */
+const BIO_SUPPORTED = !!(window.PublicKeyCredential && navigator.credentials && location.protocol !== 'file:');
+const PRF_INFO = te.encode('tik-tipul-bio-prf-v1');
+async function derivePrfWrapKey(prfBytes, saltBytes) {
+  const hkdfBase = await crypto.subtle.importKey('raw', prfBytes, 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'HKDF', hash: 'SHA-256', salt: saltBytes, info: PRF_INFO },
+    hkdfBase,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+async function bioAvailable() {
+  if (!BIO_SUPPORTED) return false;
+  if (ls('tt_prf_unsupported') === '1') return false;
+  try { return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) { return false; }
+}
+async function bioEnabled() {
+  if (!await bioAvailable()) return false;
+  const info = await idbGet('sec', 'bio_' + S.uid);
+  if (!info) return false;
+  // Reject and purge any legacy v1 record that stored wrapKey in IndexedDB
+  if (info.v !== 2 || !info.credId || !info.prfSalt || !info.iv || !info.ct || info.wrapKey) {
+    try { await idbDel('sec', 'bio_' + S.uid); } catch (e) {}
+    return false;
+  }
+  return true;
+}
+async function bioEnable(rawDek) {
+  if (!await bioAvailable()) throw new Error('טביעת אצבע מאובטחת (PRF) אינה זמינה במכשיר או בדפדפן הזה — יש להשתמש בקוד האישי.');
+  const chal = crypto.getRandomValues(new Uint8Array(32));
+  const prfSalt = crypto.getRandomValues(new Uint8Array(32));
+  const uidBytes = te.encode('tt-' + S.uid).slice(0, 32);
+  const cred = await navigator.credentials.create({
+    publicKey: {
+      challenge: chal,
+      rp: { name: 'תיק טיפול' },
+      user: { id: uidBytes, name: S.userEmail || 'therapist', displayName: 'תיק טיפול' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+      extensions: { prf: { eval: { first: prfSalt } } },
+      timeout: 60000
+    }
+  });
+  let ext = cred.getClientExtensionResults ? cred.getClientExtensionResults() : {};
+  let prfRes = ext && ext.prf && ext.prf.results && ext.prf.results.first ? new Uint8Array(ext.prf.results.first) : null;
+  // Many authenticators return prf.enabled=true on create() and yield bytes on get()
+  if (!prfRes && ext && ext.prf && ext.prf.enabled) {
+    const chal2 = crypto.getRandomValues(new Uint8Array(32));
+    const assertCred = await navigator.credentials.get({
+      publicKey: {
+        challenge: chal2,
+        allowCredentials: [{ type: 'public-key', id: cred.rawId }],
+        userVerification: 'required',
+        extensions: { prf: { eval: { first: prfSalt } } },
+        timeout: 60000
+      }
+    });
+    const ext2 = assertCred.getClientExtensionResults ? assertCred.getClientExtensionResults() : {};
+    if (ext2 && ext2.prf && ext2.prf.results && ext2.prf.results.first) {
+      prfRes = new Uint8Array(ext2.prf.results.first);
+    }
+  }
+  if (!prfRes || prfRes.byteLength < 16) {
+    ls('tt_prf_unsupported', '1');
+    throw new Error('המכשיר או הדפדפן הזה אינם תומכים ב-WebAuthn PRF, ולכן לא תוצע טביעת אצבע. יש להמשיך עם הקוד האישי.');
+  }
+  const wrapKey = await derivePrfWrapKey(prfRes, prfSalt);
+  const enc = await encBytes(wrapKey, rawDek);
+  prfRes.fill(0);
+  await idbPut('sec', {
+    v: 2,
+    credId: b64(new Uint8Array(cred.rawId)),
+    prfSalt: b64(prfSalt),
+    iv: enc.iv,
+    ct: enc.ct,
+    at: Date.now()
+  }, 'bio_' + S.uid);
+  return true;
+}
+async function bioUnlock() {
+  const info = await idbGet('sec', 'bio_' + S.uid);
+  if (!info || info.v !== 2 || !info.credId || !info.prfSalt || !info.iv || !info.ct || info.wrapKey) {
+    try { await idbDel('sec', 'bio_' + S.uid); } catch (e) {}
+    throw new Error('לא הוגדרה טביעת אצבע מאובטחת (PRF) במכשיר הזה.');
+  }
+  const prfSalt = unb64(info.prfSalt);
+  const chal = crypto.getRandomValues(new Uint8Array(32));
+  const assertCred = await navigator.credentials.get({
+    publicKey: {
+      challenge: chal,
+      allowCredentials: [{ type: 'public-key', id: unb64(info.credId) }],
+      userVerification: 'required',
+      extensions: { prf: { eval: { first: prfSalt } } },
+      timeout: 60000
+    }
+  });
+  const ext = assertCred.getClientExtensionResults ? assertCred.getClientExtensionResults() : {};
+  const prfRes = ext && ext.prf && ext.prf.results && ext.prf.results.first ? new Uint8Array(ext.prf.results.first) : null;
+  if (!prfRes || prfRes.byteLength < 16) {
+    throw new Error('המכשיר לא החזיר פלט PRF מטביעת האצבע. יש להכניס את הקוד האישי.');
+  }
+  const wrapKey = await derivePrfWrapKey(prfRes, prfSalt);
+  prfRes.fill(0);
+  return decBytes(wrapKey, { iv: info.iv, ct: info.ct });
+}
+async function bioDisable() { await idbDel('sec', 'bio_' + S.uid); }
+
+/* ===================== CONFIG PARSING ===================== */
+function parseFirebaseConfig(raw) {
+  let s = String(raw || '').trim();
+  if (!s) throw new Error('התיבה ריקה');
+  // Extract {...} if user pasted JS snippet like `const firebaseConfig = { ... };`
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a >= 0 && b > a) s = s.slice(a, b + 1);
+  // Strip JS comments
+  s = s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  // Remove trailing commas
+  s = s.replace(/,\s*([}\]])/g, '$1');
+  // Try JSON first
+  try {
+    const obj = JSON.parse(s);
+    if (!obj.apiKey || !obj.projectId) throw new Error('חסרים apiKey או projectId');
+    return obj;
+  } catch (e) {
+    // Convert unquoted keys and single-quoted values to JSON
+    let j = s.replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
+    const obj = JSON.parse(j);
+    if (!obj.apiKey || !obj.projectId) throw new Error('חסרים apiKey או projectId');
+    return obj;
+  }
+}
+// Optional: paste your firebaseConfig object here once so every new device connects automatically with Google Sign-In
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAQ2Aj3g2368h_h4T0FgmILmG8yPj9YYB8",
+  authDomain: "tik-tipol.firebaseapp.com",
+  projectId: "tik-tipol",
+  storageBucket: "tik-tipol.firebasestorage.app",
+  messagingSenderId: "602173181413",
+  appId: "1:602173181413:web:f870cef3a94808fd19b30c",
+  measurementId: "G-WPKMGHLJTG"
+};
+const getFbConfig = () => { try { const r = ls('tt_fb_cfg'); return r ? JSON.parse(r) : DEFAULT_FIREBASE_CONFIG; } catch (e) { return DEFAULT_FIREBASE_CONFIG; } };
+const getGeminiKey = () => (S.geminiKey || '').trim();
+const getGeminiModel = () => (ls('tt_gemini_model') || 'gemini-2.5-flash').trim();
+const isAiEnabled = () => ls('tt_ai_enabled') !== '0';
+async function saveGeminiKeySynced(k) {
+  const clean = (k || '').trim();
+  S.geminiKey = clean;
+  // Never keep Gemini API key in plaintext localStorage
+  ls('tt_gemini_key', null);
+  if (S.key) {
+    await Store.setMeta('secrets', { ...await encObj(S.key, { geminiKey: clean }), u: Date.now() });
+  }
+}
+async function syncSecretsFromCloud() {
+  if (!S.key) return;
+  try {
+    const legacyPlain = (ls('tt_gemini_key') || '').trim();
+    const sec = await Store.getMeta('secrets');
+    if (sec && sec.ct) {
+      const dec = await decObj(S.key, sec);
+      S.geminiKey = (dec && typeof dec.geminiKey === 'string') ? dec.geminiKey.trim() : '';
+      if (legacyPlain) ls('tt_gemini_key', null);
+    } else if (legacyPlain) {
+      // One-time migration: encrypt legacy plaintext key into vault and remove from localStorage
+      S.geminiKey = legacyPlain;
+      await Store.setMeta('secrets', { ...await encObj(S.key, { geminiKey: legacyPlain }), u: Date.now() });
+      ls('tt_gemini_key', null);
+    } else {
+      S.geminiKey = '';
+    }
+  } catch (e) {
+    S.geminiKey = '';
+  }
+}
+function confirmAiSend(kind) {
+  const isAudio = kind === 'audio';
+  return new Promise(resolve => {
+    let done = false;
+    const finish = ok => { if (done) return; done = true; closeModal(); resolve(ok); };
+    openModal(`<h3>אישור פרטיות לפני שליחה ל-AI</h3>
+      <div class="pnote warn" style="margin:0 0 12px">
+        <p style="margin:0 0 8px"><b>חשוב לדעת לפני המשך:</b></p>
+        <p style="margin:0 0 6px">• במסלול החינמי של Gemini, <b>גוגל יכולה להשתמש בתוכן שנשלח לצורך שיפור המוצרים שלה</b>.</p>
+        <p style="margin:0">${isAudio ? '• <b>בהקלטה קולית אי אפשר להסיר שמות</b> או פרטים מזהים לפני השליחה.' : '• ההסרה האוטומטית של שם, ת״ז וטלפונים עלולה לפספס שמות של קרובי משפחה, מקומות עבודה או כינויים.'}</p>
+      </div>
+      <label class="chk" style="margin:0 0 12px"><input id="aiAckChk" type="checkbox"><span>הבנתי ואני מאשר/ת את השליחה הפעם</span></label>
+      <div class="acts">
+        <button type="button" id="aiAckNo">ביטול</button>
+        <button type="button" class="pri" id="aiAckYes" disabled>אישור ושליחה</button>
+      </div>`);
+    const chk = $('#aiAckChk'), yes = $('#aiAckYes'), no = $('#aiAckNo');
+    chk.onchange = () => { yes.disabled = !chk.checked; };
+    no.onclick = () => finish(false);
+    yes.onclick = () => finish(true);
+    S.onClose = () => { if (!done) { done = true; resolve(false); } return true; };
+  });
+}
+
+/* ===================== DYNAMIC SCRIPT LOADERS ===================== */
+const _loadedScripts = new Map();
+function loadScript(src, integrity) {
+  if (_loadedScripts.has(src)) return _loadedScripts.get(src);
+  const p = new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = src; if (integrity) { sc.integrity = integrity; sc.crossOrigin = 'anonymous'; sc.referrerPolicy = 'no-referrer'; } sc.onload = res; sc.onerror = () => rej(new Error('שגיאת טעינה: ' + src));
+    document.head.appendChild(sc);
+  });
+  _loadedScripts.set(src, p);
+  return p;
+}
+async function loadJSZip() {
+  if (window.JSZip) return window.JSZip;
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js', 'sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==');
+  return window.JSZip;
+}
+async function loadFirebaseSDK() {
+  if (window.firebase && window.firebase.firestore && window.firebase.auth) return window.firebase;
+  const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  await loadScript(base + 'firebase-app-compat.js');
+  await Promise.all([loadScript(base + 'firebase-auth-compat.js'), loadScript(base + 'firebase-firestore-compat.js')]);
+  return window.firebase;
+}
+async function initFirebase(cfg) {
+  const fb = await loadFirebaseSDK();
+  const app = fb.apps.length ? fb.app() : fb.initializeApp(cfg);
+  const auth = fb.auth(app);
+  const db = fb.firestore(app);
+  try { await db.enablePersistence({synchronizeTabs: true}); } catch (e) {}
+  S.fb = {auth, db};
+  return S.fb;
+}
+
+/* ===================== UNIFIED STORAGE ADAPTER ===================== */
+const Store = {
+  _c(col) { return S.fb.db.collection('users').doc(S.uid).collection(col); },
+  async getMeta(name) {
+    if (S.mode === 'cloud') {
+      const snap = await this._c('meta').doc(name).get();
+      return snap.exists ? snap.data() : null;
+    }
+    return (await idbGet('meta', name)) || null;
+  },
+  async setMeta(name, obj) {
+    if (S.mode === 'cloud') return this._c('meta').doc(name).set(obj);
+    return idbPut('meta', obj, name);
+  },
+  async listPatients() {
+    if (S.mode === 'cloud') {
+      const qs = await this._c('patients').get();
+      return qs.docs.map(d => ({id: d.id, ...d.data()}));
+    }
+    return idbAll('patients');
+  },
+  async putPatient(doc) {
+    if (S.mode === 'cloud') {
+      const c = {...doc}; delete c.id;
+      return this._c('patients').doc(doc.id).set(c);
+    }
+    return idbPut('patients', doc);
+  },
+  async listItems() {
+    if (S.mode === 'cloud') {
+      const qs = await this._c('items').get();
+      return qs.docs.map(d => ({id: d.id, ...d.data()}));
+    }
+    return idbAll('items');
+  },
+  async putItem(doc) {
+    if (S.mode === 'cloud') {
+      const c = {...doc}; delete c.id;
+      return this._c('items').doc(doc.id).set(c);
+    }
+    return idbPut('items', doc);
+  },
+  async delItem(id) {
+    if (S.mode === 'cloud') return this._c('items').doc(id).delete();
+    return idbDel('items', id);
+  },
+  async putBlob(id, text) { return idbPut('blobs', text, id); },
+  async getBlob(id) { return idbGet('blobs', id); },
+  async delBlob(id) { return idbDel('blobs', id); }
+};
+
+/* ===================== DATA HELPERS ===================== */
+const sessionsOf = pid => [...S.I.values()].filter(x => x.p === pid && x.k === 's').sort((a, b) => ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || '')));
+const tmin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+function nextPlanned(pid) {
+  const t = today(), nm = nowMin();
+  return sessionsOf(pid).filter(s => s.status === 'plan' && s.date && (s.date > t || (s.date === t && (tmin(s.time) === null || tmin(s.time) >= nm - 60))))
+    .sort((a, b) => ((a.date || '') + (a.time || '')).localeCompare((b.date || '') + (b.time || '')))[0] || null;
+}
+function sessionNow() {
+  const t = today(), nm = nowMin();
+  let best = null, bd = 1e9;
+  for (const s of S.I.values()) {
+    if (s.k !== 's' || s.status !== 'plan' || s.date !== t) continue;
+    const p = S.P.get(s.p); if (!p || p.archived) continue;
+    const m = tmin(s.time); if (m === null) continue;
+    const d = nm - m; if (d < -30 || d > 60) continue;
+    if (Math.abs(d) < bd) { bd = Math.abs(d); best = s; }
+  }
+  return best;
+}
+const supOf = pid => [...S.I.values()].filter(x => x.p === pid && x.k === 'v').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const analysesOf = pid => [...S.I.values()].filter(x => x.p === pid && x.k === 'a').sort((a, b) => (b.created || 0) - (a.created || 0));
+function numbering(pid) { const m = new Map(); let n = 0; sessionsOf(pid).slice().reverse().forEach(s => { if (s.status === 'done') m.set(s.id, ++n); }); return m; }
+function ledger(pid) {
+  const p = S.P.get(pid);
+  const ch = sessionsOf(pid).filter(s => CHARGED.has(s.status) && (+s.fee || 0) > 0);
+  const charged = ch.reduce((a, s) => a + (+s.fee || 0), 0);
+  const paid = (p.payments || []).reduce((a, x) => a + (+x.amount || 0), 0);
+  return {ch, charged, paid, bal: charged - paid};
+}
+function stripMeta(o) { const c = {...o}; delete c.id; delete c._u; delete c.p; delete c.k; return c; }
+async function freshP(id) { if (S.mode !== 'cloud') return null; try { const d = await Store._c('patients').doc(id).get(); if (!d.exists) return null; const x = d.data(); const o = await decObj(S.key, x); o.id = id; o._u = x.u || 0; return o; } catch (e) { return null; } }
+async function savePatient(p) {
+  const e = await encObj(S.key, stripMeta(p)); const u = Date.now();
+  await Store.putPatient({id: p.id, ...e, u});
+  p._u = u; S.P.set(p.id, p);
+}
+async function saveItem(it) {
+  const e = await encObj(S.key, stripMeta(it)); const u = Date.now();
+  await Store.putItem({id: it.id, p: it.p, k: it.k, ...e, u});
+  it._u = u; S.I.set(it.id, it);
+}
+async function guard(fn, ok) {
+  try { await fn(); if (ok) toast(ok); return true; }
+  catch (e) { toast('השמירה נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.', 4500); return false; }
+}
+async function loadAll() {
+  S.P.clear(); S.I.clear(); S.clinic = {};
+  try { S.meta = (await Store.getMeta('meta')) || {}; } catch (e) { S.meta = {}; }
+  try { const pr = await Store.getMeta('profile'); if (pr && pr.ct) S.clinic = await decObj(S.key, pr); } catch (e) {}
+  await syncSecretsFromCloud();
+  const [ps, is] = await Promise.all([Store.listPatients(), Store.listItems()]);
+  let bad = 0;
+  await Promise.all(ps.map(async x => { try { const o = await decObj(S.key, x); o.id = x.id; o._u = x.u || 0; S.P.set(x.id, o); } catch (e) { bad++; } }));
+  await Promise.all(is.map(async x => { try { const o = await decObj(S.key, x); o.id = x.id; o.p = x.p; o.k = x.k; o._u = x.u || 0; S.I.set(x.id, o); } catch (e) { bad++; } }));
+  if (bad) setTimeout(() => toast(bad + ' רשומות לא נפתחו בקוד הזה.', 5000), 400);
+}
+async function setAppMeta(o) { Object.assign(S.meta, o); try { await Store.setMeta('meta', {...S.meta}); } catch (e) {} }
+
+/* ===================== GEMINI API (Transcription & Analysis) ===================== */
+function guessAudioMime(f) {
+  if (f.type && f.type.startsWith('audio/')) return f.type;
+  const n = (f.name || '').toLowerCase();
+  if (n.endsWith('.m4a') || n.endsWith('.mp4')) return 'audio/mp4';
+  if (n.endsWith('.mp3')) return 'audio/mpeg';
+  if (n.endsWith('.wav')) return 'audio/wav';
+  if (n.endsWith('.ogg') || n.endsWith('.opus')) return 'audio/ogg';
+  if (n.endsWith('.aac')) return 'audio/aac';
+  if (n.endsWith('.flac')) return 'audio/flac';
+  if (n.endsWith('.webm')) return 'audio/webm';
+  return 'audio/mp4';
+}
+async function testGeminiKey(key) {
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key);
+  const r = await fetch(url);
+  if (!r.ok) { const t = await r.text().catch(() => ''); throw new Error('המפתח לא התקבל (' + r.status + ') ' + t.slice(0, 80)); }
+  return true;
+}
+async function uploadGeminiFile(file, key, onStatus) {
+  const mime = guessAudioMime(file);
+  if (onStatus) onStatus('מעלה את ההקלטה לתמלול מאובטח…');
+  const startRes = await fetch('https://generativelanguage.googleapis.com/upload/v1beta/files?key=' + encodeURIComponent(key), {
+    method: 'POST',
+    headers: {
+      'X-Goog-Upload-Protocol': 'resumable',
+      'X-Goog-Upload-Command': 'start',
+      'X-Goog-Upload-Header-Content-Length': String(file.size),
+      'X-Goog-Upload-Header-Content-Type': mime,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({file: {display_name: 'session-audio'}})
+  });
+  if (!startRes.ok) throw new Error('העלאת ההקלטה נכשלה (' + startRes.status + ')');
+  const uploadUrl = startRes.headers.get('X-Goog-Upload-URL');
+  const upRes = await fetch(uploadUrl, {
+    method: 'POST',
+    headers: {'Content-Length': String(file.size), 'X-Goog-Upload-Offset': '0', 'X-Goog-Upload-Command': 'upload, finalize'},
+    body: file
+  });
+  if (!upRes.ok) throw new Error('שליחת קובץ השמע נכשלה (' + upRes.status + ')');
+  let info = (await upRes.json()).file;
+  const startT = Date.now();
+  while (info.state === 'PROCESSING') {
+    if (onStatus) onStatus('מעבד את קובץ השמע…');
+    if (Date.now() - startT > 180000) throw new Error('עיבוד הקובץ לקח יותר מדי זמן.');
+    await new Promise(r => setTimeout(r, 2500));
+    const pr = await fetch('https://generativelanguage.googleapis.com/v1beta/' + info.name + '?key=' + encodeURIComponent(key));
+    if (!pr.ok) break;
+    info = await pr.json();
+  }
+  if (info.state === 'FAILED') throw new Error('עיבוד קובץ השמע נכשל.');
+  return info;
+}
+async function deleteGeminiFile(name, key) {
+  try { await fetch('https://generativelanguage.googleapis.com/v1beta/' + name + '?key=' + encodeURIComponent(key), {method: 'DELETE'}); } catch (e) {}
+}
+async function transcribeAudio(file, onStatus) {
+  const key = getGeminiKey();
+  if (!key) throw new Error('כדי לתמלל הקלטות צריך לחבר מפתח תמלול בהגדרות.');
+  const model = getGeminiModel();
+  const mime = guessAudioMime(file);
+  const prompt = 'תמלל את ההקלטה הזו לעברית מדויקת וברורה, מילה במילה. שמור על חלוקה לפסקאות וסמן דוברים (למשל "מטפל/ת:" ו-"מטופל/ת:") כשאפשר להבחין ביניהם. אל תוסיף פרשנות או אבחנות — רק את התמלול עצמו. אם יש שתיקות ארוכות, ציין בקצרה [שתיקה].';
+  let part, uploadedName = null;
+  try {
+    if (file.size <= 10 * 1048576) {
+      if (onStatus) onStatus('מכין את ההקלטה לתמלול…');
+      const buf = new Uint8Array(await file.arrayBuffer());
+      part = {inline_data: {mime_type: mime, data: b64(buf)}};
+    } else {
+      const info = await uploadGeminiFile(file, key, onStatus);
+      uploadedName = info.name;
+      part = {file_data: {mime_type: info.mimeType || mime, file_uri: info.uri}};
+    }
+    if (onStatus) onStatus('מתמלל לעברית… זה עשוי לקחת דקה בהקלטה ארוכה.');
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({contents: [{parts: [part, {text: prompt}]}]})
+    });
+    if (!r.ok) { const t = await r.text().catch(() => ''); throw new Error('שגיאה בתמלול (' + r.status + ') ' + t.slice(0, 120)); }
+    const data = await r.json();
+    const text = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+    if (!text) throw new Error('לא התקבל טקסט מהתמלול.');
+    return text;
+  } finally {
+    if (uploadedName) deleteGeminiFile(uploadedName, key);
+  }
+}
+
+/* Privacy scrubber before AI analysis */
+function scrubText(text, p) {
+  let t = String(text || '');
+  if (!p) return t;
+  const reps = [];
+  if (p.name) {
+    reps.push([p.name.trim(), '[מטופל/ת]']);
+    p.name.trim().split(/\s+/).filter(w => w.length >= 2).forEach(w => reps.push([w, '[מטופל/ת]']));
+  }
+  [p.tz, p.phone, p.emergPhone, p.emerg, p.address].forEach(val => {
+    const v = String(val || '').trim();
+    if (v.length >= 3) {
+      reps.push([v, '[הוסר]']);
+      const digits = v.replace(/\D/g, '');
+      if (digits.length >= 7) {
+        reps.push([digits, '[הוסר]']);
+        if (digits.startsWith('972') && digits.length >= 11) reps.push(['0' + digits.slice(3), '[הוסר]']);
+        if (digits.startsWith('0') && digits.length >= 9) reps.push(['972' + digits.slice(1), '[הוסר]']);
+      }
+    }
+  });
+  reps.sort((a, b) => b[0].length - a[0].length);
+  for (const [from, to] of reps) {
+    if (!from) continue;
+    t = t.split(from).join(to);
+  }
+  // Remove standalone Israeli phone numbers and email addresses
+  t = t.replace(/(?:\+972[\s-]?|0)(?:5\d|[23489])[\s-]?\d{3}[\s-]?\d{4}/g, '[טלפון הוסר]');
+  t = t.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[אימייל הוסר]');
+  return t;
+}
+async function runAiAnalysis(pid, targetSessionId, ctxMode) {
+  const key = getGeminiKey();
+  if (!key) throw new Error('כדי להריץ ניתוח מקצועי צריך לחבר מפתח תמלול ו-AI בהגדרות.');
+  const model = getGeminiModel();
+  const p = S.P.get(pid);
+  const all = sessionsOf(pid).slice().reverse(); // oldest -> newest
+  if (!all.length) throw new Error('אין פגישות מתועדות לניתוח עדיין.');
+  const isCross = !targetSessionId;
+  let picked = [];
+  if (isCross) {
+    picked = ctxMode === 'all' ? all : all.slice(-(parseInt(ctxMode, 10) || 10));
+  } else {
+    const idx = all.findIndex(x => x.id === targetSessionId);
+    const cur = idx >= 0 ? all[idx] : all[all.length - 1];
+    if (ctxMode === 'only') picked = [cur];
+    else {
+      const prior = idx > 0 ? all.slice(0, idx) : [];
+      const take = ctxMode === 'all' ? prior : prior.slice(-(parseInt(ctxMode, 10) || 5));
+      picked = [...take, cur];
+    }
+  }
+  const num = numbering(pid);
+  const blocks = picked.map((s, i) => {
+    const isLast = !isCross && i === picked.length - 1;
+    const tag = isLast ? '【הפגישה הנוכחית לניתוח】' : '【פגישת עבר להקשר】';
+    const parts = [tag + ' פגישה ' + (num.get(s.id) ? '#' + num.get(s.id) + ' ' : '') + '· ' + (s.date || 'ללא תאריך')];
+    if ((s.summary || '').trim()) parts.push('סיכום:\n' + scrubText(s.summary.trim(), p).slice(0, 4000));
+    if ((s.trans || '').trim()) parts.push('תמלול (חלקי/מלא):\n' + scrubText(s.trans.trim(), p).slice(0, isLast ? 14000 : 3500));
+    return parts.join('\n');
+  });
+  const sys = isCross
+    ? 'אתה כלי עזר מקצועי למטפל/ת לצורך ניתוח רוחבי של תהליך טיפולי לאורך זמן. השמות והפרטים המזהים הוסרו מראש. כתוב בעברית בהירה, מקצועית ומכבדת. אל תקבע אבחנות רפואיות או פסיכיאטריות — הצג תצפיות, השערות וכיוונים למחשבה ולהדרכה בלבד.\nארגן את התשובה עם הכותרות הבאות:\n• תמונת מצב כוללת והתקדמות לאורך הזמן\n• תמות ודפוסים מרכזיים שחוזרים\n• התערבויות ותהליכים שעבדו או איתגרו\n• נושאים פתוחים להמשך הטיפול\n• שאלות ונקודות מומלצות להעלאה בהדרכה'
+    : 'אתה כלי עזר מקצועי למטפל/ת לצורך ניתוח פגישה טיפולית בהקשר של פגישות העבר. השמות והפרטים המזהים הוסרו מראש. כתוב בעברית בהירה, מקצועית ומכבדת. אל תקבע אבחנות רפואיות או פסיכיאטריות — הצג טיוטת ניתוח, דפוסים והצעות למחשבה ולהדרכה בלבד.\nארגן את התשובה עם הכותרות הבאות:\n• סיכום קצר של הפגישה הנוכחית\n• קשר לפגישות קודמות (דפוסים חוזרים, שינויים והתקדמות)\n• רגעים מרכזיים והתערבויות שעלו\n• נושאים פתוחים וכיוונים לפגישה הבאה\n• נקודות מומלצות להעלאה בהדרכה';
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({contents: [{parts: [{text: sys + '\n\n---\n\n' + blocks.join('\n\n===\n\n')}]}]})
+  });
+  if (!r.ok) { const t = await r.text().catch(() => ''); throw new Error('שגיאה בניתוח (' + r.status + ') ' + t.slice(0, 120)); }
+  const data = await r.json();
+  const text = data.candidates?.[0]?.content?.parts?.map(x => x.text || '').join('\n').trim();
+  if (!text) throw new Error('לא התקבלה תשובה מהניתוח.');
+  return {text, count: picked.length, kind: isCross ? 'cross' : 'session'};
+}
+
+/* ===================== LOCK SCREEN & GUIDED SETUP WIZARD ===================== */
+function lockMsg(html) { $('#lockBody').innerHTML = html; }
+
+async function showUnlock() {
+  const hasBio = await bioEnabled();
+  lockMsg(`<p class="lead">${S.mode === 'cloud' ? 'מחובר לענן של גוגל' : 'מצב מקומי במכשיר'} · ${hasBio ? 'כניסה בטביעת אצבע' : 'הכניסו את הקוד האישי'}</p>
+    ${hasBio ? `<button type="button" class="acc" id="bBio" style="margin-bottom:10px;min-height:64px;font-size:19px">${ic('fp')} כניסה בטביעת אצבע</button>
+    <div class="err" id="lerrBio"></div>
+    <button type="button" class="ghostb" id="bShowCode">כניסה עם קוד</button>` : ''}
+    <form id="fUn" autocomplete="off"${hasBio ? ' class="hidden"' : ''}>
+      <input id="cu" type="password" autocomplete="off" inputmode="numeric" aria-label="קוד כניסה" placeholder="••••••" required>
+      <div class="err" id="lerr"></div>
+      <div class="pad">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k => `<button type="button" class="${k ? '' : 'ghost'}" data-k="${k}" aria-label="${k === '⌫' ? 'מחיקת ספרה' : k}">${k}</button>`).join('')}</div>
+      <button class="acc" type="submit">כניסה עם קוד</button>
+    </form>
+    ${S.mode === 'cloud' ? `<p style="margin:18px 0 0;font-size:13px;opacity:.75">מחובר כ-${esc(S.userEmail)} · <a href="#" id="bSignOut">החלפת חשבון</a></p>` : ''}`);
+  $('.pad').onclick = e => { const b = e.target.closest('[data-k]'); if (!b || !b.dataset.k) return; const c = $('#cu'); c.value = b.dataset.k === '⌫' ? c.value.slice(0, -1) : c.value + b.dataset.k; };
+  if ($('#bBio')) {
+    const msg = t => { if ($('#lerrBio')) $('#lerrBio').textContent = t; };
+    let busy = false;
+    const goBio = async auto => {
+      if (busy) return; busy = true;
+      msg('ממתין לאישור טביעת אצבע…');
+      try {
+        const raw = await bioUnlock();
+        S.key = await importDek(raw); raw.fill(0); S.fails = 0;
+        msg('פותח את התיקים…');
+        await loadAll(); openApp();
+      } catch (e) { msg(auto ? 'לחצו על הכפתור לכניסה בטביעת אצבע, או היכנסו עם קוד.' : 'לא הצליח לפתוח בטביעת אצבע. אפשר להיכנס עם קוד.'); }
+      busy = false;
+    };
+    $('#bBio').onclick = () => goBio(false);
+    $('#bShowCode').onclick = () => { $('#fUn').classList.remove('hidden'); $('#bShowCode').classList.add('hidden'); $('#cu').focus(); };
+    if (!document.hidden) setTimeout(() => { if ($('#bBio') && !S.key) goBio(true); }, 250);
+  }
+  if ($('#bSignOut')) $('#bSignOut').onclick = async ev => { ev.preventDefault(); S.geminiKey = ''; try { await S.fb.auth.signOut(); } catch (e) {} ls('tt_use_local', null); boot(); };
+  S.waitUntil = Math.max(S.waitUntil || 0, Number(ls('tt_wait_until') || 0));
+  S.fails = Number(ls('tt_fails') || 0);
+  $('#fUn').onsubmit = async e => {
+    e.preventDefault();
+    const wait = Math.max(S.waitUntil || 0, Number(ls('tt_wait_until') || 0));
+    if (Date.now() < wait) {
+      const sec = Math.max(1, Math.ceil((wait - Date.now()) / 1000));
+      return $('#lerr').textContent = `יותר מדי ניסיונות. נסו שוב בעוד ${sec} שניות.`;
+    }
+    $('#lerr').textContent = 'בודק…';
+    let rawForBio = null;
+    try {
+      const raw = await rawFromVault(S.vault, $('#cu').value);
+      const canOfferBio = (await bioAvailable()) && !(await bioEnabled()) && !ls('tt_bio_skip_' + S.uid);
+      if (canOfferBio) rawForBio = new Uint8Array(raw);
+      S.key = await importDek(raw); raw.fill(0);
+      S.fails = 0; S.waitUntil = 0; ls('tt_fails', null); ls('tt_wait_until', null);
+      $('#lerr').textContent = 'פותח את הרשומות…';
+      await loadAll(); openApp();
+      if (rawForBio) {
+        const clearBioBuf = () => { if (rawForBio) { rawForBio.fill(0); rawForBio = null; } };
+        openModal(`<h3>כניסה מהירה בטביעת אצבע</h3>
+          <p class="muted" style="margin:0 0 14px">המכשיר הזה תומך בטביעת אצבע. להפעיל עכשיו כדי שלא תצטרך להקליד את הקוד בכל כניסה?</p>
+          <div class="acts">
+            <button type="button" id="bioSkipNow">לא עכשיו</button>
+            <button type="button" class="pri" id="bioEnableNow">${ic('fp')} הפעלה עכשיו</button>
+          </div>`);
+        $('#bioSkipNow').onclick = () => { ls('tt_bio_skip_' + S.uid, '1'); clearBioBuf(); closeModal(); };
+        $('#bioEnableNow').onclick = async () => {
+          try {
+            await bioEnable(rawForBio);
+            toast('כניסה בטביעת אצבע הופעלה במכשיר הזה!');
+          } catch (bx) {
+            toast(bx.message || 'לא הצליח להפעיל טביעת אצבע.', 4500);
+          } finally {
+            clearBioBuf(); closeModal();
+          }
+        };
+      }
+    } catch (err) {
+      if (rawForBio) { rawForBio.fill(0); rawForBio = null; }
+      if (S.key) { S.key = null; $('#lerr').textContent = 'לא הצלחתי לטעון את הרשומות. בדקו את האינטרנט ונסו שוב.'; return; }
+      S.fails = Number(ls('tt_fails') || S.fails || 0) + 1;
+      if (S.fails >= 5) {
+        S.waitUntil = Date.now() + 30000; S.fails = 0;
+        ls('tt_wait_until', String(S.waitUntil)); ls('tt_fails', null);
+        $('#lerr').textContent = 'יותר מדי ניסיונות שגויים. המערכת ננעלה ל-30 שניות.';
+      } else {
+        ls('tt_fails', String(S.fails));
+        $('#lerr').textContent = 'הקוד לא נכון.';
+      }
+      $('#cu').value = ''; $('#cu').focus();
+    }
+  };
+  $('#cu').focus();
+}
+
+/* First-run / Setup Wizard on lock screen */
+function wizDots(step) {
+  return `<div class="steps">${[1,2,3].map(n => `<span class="${n <= step ? 'on' : ''}"></span>`).join('')}</div>`;
+}
+async function showWizard(step = 1) {
+  if (step === 1) {
+    const existing = getFbConfig();
+    lockMsg(`${wizDots(1)}
+      <p class="lead"><b>שלב 1 מתוך 3 — חיבור לענן של גוגל</b><br><span style="font-size:15px;opacity:.85">כדי שהתיקים יסתנכרנו בין הטלפון למחשב (בחינם, בחשבון שלכם).</span></p>
+      <div style="text-align:start">
+        <label>הדביקו כאן את פרטי החיבור מ-Firebase (<span dir="ltr">firebaseConfig</span>)
+          <textarea id="w_fb" placeholder='const firebaseConfig = { apiKey: "...", projectId: "..." };'>${existing ? JSON.stringify(existing, null, 2) : ''}</textarea>
+        </label>
+        <div class="err" id="werr"></div>
+        <div class="okm" id="wok"></div>
+        <button type="button" class="acc" id="wFbTest">🔗 בדיקת חיבור לענן של גוגל</button>
+        <button type="button" class="ghostb" id="wLocal">להתחיל בינתיים מקומית במכשיר (בלי ענן)</button>
+        ${S.vault ? `<button type="button" class="ghostb" id="wBack">חזרה למסך הכניסה</button>` : ''}
+      </div>`);
+    if ($('#wBack')) $('#wBack').onclick = showUnlock;
+    $('#wLocal').onclick = () => { ls('tt_use_local', '1'); S.mode = 'local'; S.uid = 'local'; S.userEmail = ''; showAfterCloud(); };
+    $('#wFbTest').onclick = async () => {
+      $('#werr').textContent = ''; $('#wok').textContent = '';
+      let cfg;
+      try { cfg = parseFirebaseConfig($('#w_fb').value); } catch (e) { $('#werr').textContent = 'לא זיהיתי את פרטי החיבור. ודאו שהעתקתם את כל הקטע שבתוך הסוגריים { ... }.'; return; }
+      $('#wok').textContent = 'מתחבר לענן של גוגל…';
+      try {
+        await initFirebase(cfg);
+        ls('tt_fb_cfg', JSON.stringify(cfg));
+        ls('tt_use_local', null);
+        $('#wok').textContent = 'מחובר! פותח התחברות עם Google…';
+        const provider = new window.firebase.auth.GoogleAuthProvider();
+        const res = await S.fb.auth.signInWithPopup(provider);
+        S.mode = 'cloud'; S.uid = res.user.uid; S.userEmail = res.user.email || '';
+        await checkVaultAndContinue();
+      } catch (e) {
+        $('#wok').textContent = '';
+        $('#werr').textContent = 'החיבור נכשל: ' + (e.message || e.code || 'בדקו את ההגדרות ב-Firebase');
+      }
+    };
+    return;
+  }
+  if (step === 2) {
+    const bioOk = await bioAvailable();
+    lockMsg(`${wizDots(2)}
+      <p class="lead"><b>שלב 2 מתוך 3 — קוד אישי וטביעת אצבע</b><br><span style="font-size:15px;opacity:.85">כל מה שייכתב כאן יוצפן בקוד שלכם. בלעדיו אף אחד לא יכול לקרוא את התיקים.</span></p>
+      <form id="fSetup" autocomplete="off">
+        <label>קוד אישי (לפחות 6 תווים)<input id="c1" type="password" inputmode="numeric" required></label>
+        <label style="margin-top:10px">שוב את אותו הקוד<input id="c2" type="password" inputmode="numeric" required></label>
+        <label class="chk"><input id="c3" type="checkbox"><span>הבנתי שאם אשכח את הקוד אין דרך לשחזר את הרשומות. אשמור אותו במקום בטוח.</span></label>
+        ${bioOk ? `<label class="chk"><input id="cBio" type="checkbox" checked><span>להפעיל גם כניסה מהירה בטביעת אצבע במכשיר הזה</span></label>` : `<p style="font-size:13px;opacity:.75;margin-top:10px">טביעת אצבע תפעל אוטומטית כשהאפליקציה תעלה לכתובת מאובטחת (https).</p>`}
+        <div class="err" id="lerr"></div>
+        <button class="acc" type="submit">שמירת הקוד והמשך</button>
+      </form>`);
+    $('#fSetup').onsubmit = async e => {
+      e.preventDefault();
+      const a = $('#c1').value, b = $('#c2').value;
+      if (a.length < 6) return $('#lerr').textContent = 'הקוד צריך להיות לפחות 6 תווים.';
+      if (a !== b) return $('#lerr').textContent = 'שני הקודים לא זהים.';
+      if (!$('#c3').checked) return $('#lerr').textContent = 'צריך לסמן שהבנתם שאי אפשר לשחזר קוד שנשכח.';
+      $('#lerr').textContent = 'יוצר הצפנה…';
+      try {
+        const raw = crypto.getRandomValues(new Uint8Array(32));
+        const v = await makeVault(raw, a);
+        await Store.setMeta('vault', v);
+        S.vault = v; S.key = await importDek(raw);
+        if (bioOk && $('#cBio')?.checked) { try { await bioEnable(raw); } catch (x) {} }
+        raw.fill(0);
+        showWizard(3);
+      } catch (err) { $('#lerr').textContent = 'לא הצלחתי לשמור. נסו שוב בעוד רגע.'; }
+    };
+    return;
+  }
+  if (step === 3) {
+    lockMsg(`${wizDots(3)}
+      <p class="lead"><b>שלב 3 מתוך 3 — תמלול הקלטות וניתוח מקצועי (אופציונלי)</b><br><span style="font-size:15px;opacity:.85">אפשר לדלג ולהגדיר בכל רגע מתוך "הגדרות".</span></p>
+      <div style="text-align:start">
+        <p style="font-size:14px;opacity:.9;margin:0 0 10px">כדי לתמלל הקלטות ולהפעיל את לשונית הניתוח המקצועי, הוציאו מפתח חינמי ב-<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> והדביקו כאן:</p>
+        <label>מפתח Gemini API<input id="w_gem" type="password" autocomplete="off" class="txt" dir="ltr" placeholder="הדביקו כאן את המפתח מ-Google AI Studio" value="${esc(getGeminiKey())}"></label>
+        <div class="err" id="werr"></div>
+        <div class="okm" id="wok"></div>
+        <button type="button" class="acc" id="wGemSave">בדיקת חיבור ושמירה</button>
+        <button type="button" class="ghostb" id="wGemSkip">דלג בינתיים ← כניסה למערכת</button>
+        <p style="font-size:13px;opacity:.8;margin-top:12px">יש לכם גיבוי קודם? אחרי הכניסה: הגדרות ← "שחזור מגיבוי".</p>
+      </div>`);
+    $('#wGemSkip').onclick = () => showWizard(4);
+    $('#wGemSave').onclick = async () => {
+      const k = ($('#w_gem').value || '').trim();
+      if (!k) return showWizard(4);
+      $('#werr').textContent = ''; $('#wok').textContent = 'בודק את המפתח…';
+      try {
+        await testGeminiKey(k);
+        await saveGeminiKeySynced(k);
+        $('#wok').textContent = 'המפתח עובד! ממשיך…';
+        setTimeout(() => showWizard(4), 600);
+      } catch (e) { $('#wok').textContent = ''; $('#werr').textContent = e.message; }
+    };
+    return;
+  }
+  if (step === 4) {
+    if (S.key) { await loadAll(); openApp(); } else if (S.vault) showUnlock(); else showWizard(2);
+  }
+}
+
+function accessRules(email) {
+  return `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == '${email}' && request.auth.token.email_verified == true;
+    }
+    function approved() {
+      return request.auth != null && (isAdmin() ||
+        (exists(/databases/$(database)/documents/access/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/access/$(request.auth.uid)).data.status == 'approved'));
+    }
+    match /access/{uid} {
+      allow get: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow list: if isAdmin();
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['status', 'email', 'name', 'at', 'role', 'msg', 'terms'])
+        && request.resource.data.terms == 'v1'
+        && (!('role' in request.resource.data) || (request.resource.data.role is string && request.resource.data.role.size() <= 200))
+        && (!('msg' in request.resource.data) || (request.resource.data.msg is string && request.resource.data.msg.size() <= 2000));
+      allow update, delete: if isAdmin();
+    }
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid && approved();
+    }
+  }
+}`;
+}
+const ACCESS_NOTE = `<div class="pnote" style="text-align:right;margin:10px 0"><b>איך הפרטיות שמורה?</b><br>הרשומות שלכם נשמרות מוצפנות בענן של מנהלת המערכת, אבל <b>אין לה גישה לאף רשומה</b>. כל רשומה מוצפנת בקוד האישי שתבחרו, שרק אתם יודעים. גם מנהלת המערכת לא יכולה לקרוא את הרשומות, ואין דרך לשחזר קוד שנשכח.</div>`;
+function localWarn() {
+  lockMsg(`<p class="lead"><b>עבודה בלי ענן, רק במכשיר הזה</b></p>
+    <div class="pnote warn" style="text-align:right">הרשומות יישמרו מוצפנות רק בדפדפן של המכשיר הזה. הן לא יופיעו במכשיר אחר, ואם הדפדפן יימחק או המכשיר יאבד, הן יאבדו. מומלץ לשמור גיבוי מדי פעם (בהגדרות: "שמירת גיבוי").<br><br>כדי לעבור לענן בהמשך: שומרים גיבוי, מתחברים עם גוגל, ואחרי הכניסה משחזרים מהגיבוי (הגדרות ← "שחזור מגיבוי").</div>
+    <button type="button" class="acc" id="bLocGo">הבנתי, להמשיך בלי ענן</button>
+    <button type="button" class="ghostb" id="bLocBack">חזרה</button>`);
+  $('#bLocGo').onclick = () => { ls('tt_use_local', '1'); boot(); };
+  $('#bLocBack').onclick = () => location.reload();
+}
+async function accessGate() {
+  S.isAdmin = false;
+  if (S.mode !== 'cloud') return true;
+  const col = S.fb.db.collection('access');
+  try { await col.limit(1).get(); S.isAdmin = true; return true; } catch (e) {}
+  const out = `<button type="button" class="ghostb" id="bAccLocal">עבודה בינתיים בלי ענן (רק במכשיר הזה)</button><button type="button" class="ghostb" id="bAccOut">יציאה מהחשבון</button>`;
+  const wireOut = () => { $('#bAccOut').onclick = async () => { try { await S.fb.auth.signOut(); } catch (e) {} location.reload(); }; $('#bAccLocal').onclick = localWarn; };
+  let d;
+  try { d = await col.doc(S.uid).get(); }
+  catch (e) {
+    lockMsg(`<p class="lead">לא הצלחתי לבדוק את ההרשאה שלכם. בדקו את החיבור לאינטרנט ונסו שוב.</p><button type="button" class="acc" id="bAccRetry">ניסיון חוזר</button>${out}`);
+    $('#bAccRetry').onclick = () => checkVaultAndContinue(); wireOut(); return false;
+  }
+  const st = d.exists ? (d.data() || {}).status : '';
+  if (st === 'approved') return true;
+  if (!st) {
+    lockMsg(`<p class="lead"><b>ברוכים הבאים לתיק טיפול</b><br>השימוש במערכת דורש אישור של מנהלת המערכת. שלחו בקשה, ותוכלו להיכנס אחרי שתאושר.</p>${ACCESS_NOTE}<p class="muted small">החשבון שלכם: ${esc(S.userEmail)}</p>
+      <form id="fAccReq" autocomplete="off" style="text-align:right">
+        <label>שם מלא<input id="ar_name" class="txt" maxlength="100" value="${esc((S.fb.auth.currentUser && S.fb.auth.currentUser.displayName) || '')}"></label>
+        <label style="margin-top:10px">מקצוע ותפקיד (למשל: עובדת סוציאלית קלינית, פסיכולוג)<input id="ar_role" class="txt" maxlength="200" required></label>
+        <label style="margin-top:10px">כמה מילים למנהלת המערכת: איך הגעתם למערכת, ולמה תרצו להשתמש בה<textarea id="ar_msg" maxlength="2000" required style="direction:rtl;text-align:right;font-size:15px"></textarea></label>
+        <div class="pnote" style="text-align:right;margin-top:12px"><b>תנאי ההצטרפות</b><br>השימוש במערכת כרגע ללא תשלום. מנהל המערכת רשאי בעתיד להפוך אותה לשירות בתשלום, בהודעה מראש של שלושה חודשים לפחות לפני המעבר. בכל זמן, וגם לפני מעבר כזה, תוכלו לייצא את כל הרשומות שלכם (בהגדרות: "שמירת גיבוי"). מעבר לתשלום לא ימחק ולא ינעל רשומות שכבר נשמרו.</div>
+        <label class="chk"><input id="ar_terms" type="checkbox" required><span>קראתי את תנאי ההצטרפות ואני מסכים/ה להם.</span></label>
+        <button type="submit" class="acc" id="bAccReq">שליחת בקשת הצטרפות</button>
+      </form>${out}`);
+    wireOut();
+    $('#fAccReq').onsubmit = async ev => {
+      ev.preventDefault();
+      const role = $('#ar_role').value.trim().slice(0, 200), msg = $('#ar_msg').value.trim().slice(0, 2000);
+      if (!role || !msg) { toast('נא למלא מקצוע וכמה מילים על הבקשה.', 4000); return; }
+      if (!$('#ar_terms').checked) { toast('כדי להצטרף צריך לאשר את תנאי ההצטרפות.', 4000); return; }
+      $('#bAccReq').disabled = true;
+      try { await col.doc(S.uid).set({status: 'pending', email: S.userEmail || '', name: $('#ar_name').value.trim().slice(0, 100), role, msg, terms: 'v1', at: Date.now()}); checkVaultAndContinue(); }
+      catch (e) { $('#bAccReq').disabled = false; toast('שליחת הבקשה נכשלה. נסו שוב.', 4000); }
+    };
+    return false;
+  }
+  if (st === 'pending') {
+    lockMsg(`<p class="lead"><b>הבקשה נשלחה</b><br>מחכים לאישור של מנהלת המערכת. אחרי האישור, לחצו "בדיקה שוב".</p>${ACCESS_NOTE}<button type="button" class="acc" id="bAccRetry">בדיקה שוב</button>${out}`);
+    $('#bAccRetry').onclick = () => checkVaultAndContinue(); wireOut(); return false;
+  }
+  lockMsg(`<p class="lead">לחשבון הזה אין הרשאה להשתמש במערכת. לשאלות אפשר לפנות למנהלת המערכת.</p>${out}`);
+  wireOut(); return false;
+}
+async function renderAccessAdmin() {
+  const box = $('#st_users'); if (!box) return;
+  box.innerHTML = '<p class="muted small">טוען…</p>';
+  let rows = [];
+  try { (await S.fb.db.collection('access').get()).forEach(d => rows.push({id: d.id, ...d.data()})); }
+  catch (e) { box.innerHTML = '<p class="muted small">לא הצלחתי לטעון את הרשימה.</p>'; return; }
+  const lbl = {pending: 'ממתין/ה לאישור', approved: 'מאושר/ת', blocked: 'חסום/ה'};
+  const order = {pending: 0, approved: 1, blocked: 2};
+  rows.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || (b.at || 0) - (a.at || 0));
+  const btn = (id, st, t, cls) => `<button type="button" class="${cls}" data-acc="${esc(id)}" data-st="${st}">${t}</button>`;
+  box.innerHTML = rows.length ? rows.map(r => `<div class="pnote"><b>${esc(r.name || '')}</b> ${esc(r.email || '')}<div class="muted small">${lbl[r.status] || esc(r.status || '')}${r.at ? ' · ' + new Date(r.at).toLocaleDateString('he-IL') : ''}</div>${r.role ? `<div style="margin-top:4px"><b>מקצוע:</b> ${esc(r.role)}</div>` : ''}${r.msg ? `<div style="margin-top:4px;white-space:pre-wrap"><b>מה כתב/ה:</b> ${esc(r.msg)}</div>` : ''}<div class="small" style="margin-top:4px">${r.terms ? '✓ אישר/ה את תנאי ההצטרפות (אפשרות למעבר לתשלום בהודעה של 3 חודשים)' : 'לא אישר/ה תנאים (בקשה ישנה)'}</div><div class="row" style="margin-top:6px">${r.status !== 'approved' ? btn(r.id, 'approved', 'אישור', 'pri') : ''}${r.status !== 'blocked' ? btn(r.id, 'blocked', r.status === 'pending' ? 'דחייה' : 'חסימה', 'danger') : ''}</div></div>`).join('') : '<p class="muted small">עוד אין בקשות הצטרפות.</p>';
+  box.querySelectorAll('[data-acc]').forEach(b => b.onclick = async () => {
+    try { await S.fb.db.collection('access').doc(b.dataset.acc).update({status: b.dataset.st}); toast(b.dataset.st === 'approved' ? 'אושר/ה.' : 'נחסם/ה.'); renderAccessAdmin(); }
+    catch (e) { toast('השינוי נכשל. נסו שוב.', 4000); }
+  });
+}
+async function checkVaultAndContinue() {
+  if (!(await accessGate())) return;
+  const v = await Store.getMeta('vault');
+  if (v && v.wk) { S.vault = v; showUnlock(); } else showWizard(2);
+}
+async function showAfterCloud() {
+  const v = await Store.getMeta('vault');
+  if (v && v.wk) { S.vault = v; showUnlock(); } else showWizard(2);
+}
+async function boot() {
+  const cfg = getFbConfig();
+  const forceLocal = ls('tt_use_local') === '1';
+  if (cfg && !forceLocal) {
+    try {
+      lockMsg('<p class="lead">מתחבר לענן של גוגל…</p>');
+      await initFirebase(cfg);
+      S.fb.auth.onAuthStateChanged(async user => {
+        if (user) {
+          S.mode = 'cloud'; S.uid = user.uid; S.userEmail = user.email || '';
+          await checkVaultAndContinue();
+        } else {
+          lockMsg(`<p class="lead">התחברו עם חשבון Google שלכם כדי לפתוח את התיקים.</p>
+            <button type="button" class="acc" id="bGIn">התחברות עם Google</button>
+            <button type="button" class="ghostb" id="bUseLoc">עבודה בינתיים בלי ענן (רק במכשיר הזה)</button>
+            <button type="button" class="ghostb" id="bCfg">הגדרת חיבורים מחדש</button>`);
+          $('#bGIn').onclick = async () => {
+            try { await S.fb.auth.signInWithPopup(new window.firebase.auth.GoogleAuthProvider()); }
+            catch (e) { toast('ההתחברות נכשלה. נסו שוב.', 4000); }
+          };
+          $('#bUseLoc').onclick = localWarn;
+          $('#bCfg').onclick = () => showWizard(1);
+        }
+      });
+      return;
+    } catch (e) {
+      toast('לא הצלחתי להתחבר לענן. עובר למצב מקומי.', 4000);
+    }
+  }
+  S.mode = 'local'; S.uid = 'local'; S.userEmail = '';
+  const v = await Store.getMeta('vault');
+  if (v && v.wk) { S.vault = v; showUnlock(); }
+  else showWizard(1);
+}
+
+/* ===================== APP OPEN / LOCK / AUTO-LOCK ===================== */
+function openApp() {
+  S.last = Date.now();
+  $('#lock').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  $('#modePill').textContent = S.mode === 'cloud' ? '☁️ מחובר לענן' : '💾 מקומי';
+  S.view = 'home';
+  const sn = sessionNow();
+  if (sn) {
+    S.view = 'patient'; S.pid = sn.p; S.ptab = 'sessions'; render();
+    sessionForm(sn);
+    toast('נפתחה הפגישה של ' + (S.P.get(sn.p).name || '') + ' בשעה ' + sn.time + '.', 4000);
+  } else render();
+  setTimeout(() => obSync(), 800);
+}
+function lock(why) {
+  try { if (typeof _rec !== 'undefined' && _rec) _rec.stop(); } catch (e) {}
+  try { if (S.dict && S.dict.active && S.dict.active()) S.dict.stop().catch(() => {}); } catch (e) {}
+  try { speechSynthesis.cancel(); } catch (e) {}
+  S.key = null; S.geminiKey = ''; S.P.clear(); S.I.clear();
+  S.urls.forEach(u => URL.revokeObjectURL(u)); S.urls = [];
+  closeModal(); $('#main').innerHTML = ''; $('#app').classList.add('hidden'); $('#lock').classList.remove('hidden');
+  showUnlock(); if (why) $('#lerr').textContent = why;
+}
+const lockMin = () => +(ls('cr_lockmin') || 10);
+for (const ev of ['pointerdown','keydown','input','scroll']) addEventListener(ev, () => { S.last = Date.now(); }, {passive:true, capture:true});
+setInterval(() => { if (!S.busy && S.key && Date.now() - S.last > lockMin() * 60000) lock('ננעל אוטומטית אחרי ' + lockMin() + ' דקות בלי פעילות.'); }, 15000);
+
+/* ===================== RENDER HOME ===================== */
+function render() { S.view === 'home' ? renderHome() : renderPatient(); }
+function backupBanner() {
+  const lb = +(ls('cr_lastbackup') || 0);
+  if (!S.P.size || Date.now() - lb < 2 * 864e5) return '';
+  return `<div class="banner"><b>${lb ? 'עברו יומיים מהגיבוי האחרון.' : 'מומלץ לשמור גיבוי מוצפן.'}${S.mode === 'cloud' ? ' לחיצה אחת שומרת עותק בדרייב שלך.' : ''}</b><button class="pri" data-a="${S.mode === 'cloud' ? 'backupDrive' : 'backup'}">${ic(S.mode === 'cloud' ? 'cloud' : 'dl')} ${S.mode === 'cloud' ? 'גיבוי לדרייב' : 'שמירת גיבוי'}</button></div>`;
+}
+const searchBox = (id, ph) => `<div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="${id}" type="search" placeholder="${ph}" autocomplete="off"></div>`;
+function renderHome() {
+  $('#hTitle').textContent = (S.clinic && S.clinic.name) ? S.clinic.name : 'תיק טיפול';
+  $('#fab').classList.remove('hidden');
+  const act = [...S.P.values()].filter(p => !p.archived), arc = [...S.P.values()].filter(p => p.archived);
+  const t = today();
+  const up = [...S.I.values()].filter(x => x.k === 's' && x.status === 'plan' && x.date >= t && S.P.get(x.p) && !S.P.get(x.p).archived);
+  const miss = [...S.I.values()].filter(x => x.k === 's' && (x.status === 'done' && !(x.summary || '').trim() || x.status === 'plan' && x.date < t) && S.P.get(x.p));
+  const tabs = [['active','פעילות',act.length],['upcoming','פגישות קרובות',up.length],['missing','חסר סיכום',miss.length],['report','דוח חודשי',''],['archive','ארכיון',arc.length]];
+  $('#main').innerHTML = backupBanner() + searchBox('q', 'חיפוש מטופל/ת או מילה בכל התיקים') +
+    `<div class="tabs" role="tablist">${tabs.map(([k,l,n]) => `<button role="tab" data-a="tab" data-id="${k}" aria-selected="${S.tab === k}">${l}${n !== '' ? `<span class="n">${n}</span>` : ''}</button>`).join('')}</div><div id="list"></div>`;
+  $('#q').oninput = homeList; homeList();
+}
+function nextSession(pid) { const t = today(); return sessionsOf(pid).filter(s => s.status === 'plan' && s.date >= t).pop(); }
+function lastSession(pid) { return sessionsOf(pid).find(s => s.status === 'done'); }
+function homeList() {
+  const q = ($('#q')?.value || '').trim(); const L = $('#list');
+  if (q.length >= 2) { L.innerHTML = globalSearch(q); return; }
+  const t = today(); let h = '';
+  if (S.tab === 'active' || S.tab === 'archive') {
+    const ps = [...S.P.values()].filter(p => S.tab === 'archive' ? p.archived : !p.archived).filter(p => !q || (p.name || '').includes(q)).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'));
+    h = ps.length ? '<div class="pgrid">' + ps.map(p => {
+      const n = nextSession(p.id), l = lastSession(p.id), b = ledger(p.id).bal;
+      return `<button class="card" data-a="open" data-id="${p.id}"><span class="av">${initials(p.name)}</span><span class="cm"><span class="t">${esc(p.name)}</span><span class="s">${n ? `הבאה: ${fd(n.date,1)} ${esc(n.time||'')}` : (l ? `אחרונה: ${fd(l.date)}` : 'עוד אין פגישות')}${p.archived && p.endDate ? ` · הסתיים ${fd(p.endDate)}` : ''}</span></span>${b > 0 ? `<span class="badge bad">חוב ${money(b)}</span>` : ''}</button>`;
+    }).join('') + '</div>' : `<div class="empty">${S.tab === 'archive' ? 'אין תיקים בארכיון.' : (S.P.size ? 'אין תוצאות.' : 'עוד אין מטופלות. לחצו על כפתור ה־+ כדי להוסיף את הראשונה (או ייבאו גיבוי מקלוד דרך הגדרות).')}</div>`;
+  } else if (S.tab === 'report') {
+    L.innerHTML = reportHtml();
+    $('#rm').onchange = e => { S.rm = e.target.value; homeList(); };
+    if ($('#rPr')) $('#rPr').onclick = () => downloadBlob('דוח חודשי ' + S.rm + '.html', printDoc('דוח חודשי', docHead() + '<h1>דוח חודשי · ' + esc(monthName(S.rm)) + '</h1>' + $('#rtbl').innerHTML, 1), 'text/html');
+    return;
+  } else if (S.tab === 'upcoming') {
+    const up = [...S.I.values()].filter(x => x.k === 's' && x.status === 'plan' && x.date >= t && S.P.get(x.p) && !S.P.get(x.p).archived).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    let cur = '';
+    h = up.map(s => { const head = s.date !== cur ? `<h3 class="day">${s.date === t ? 'היום · ' : ''}${fd(s.date, 1)}</h3>` : ''; cur = s.date; return head + `<button class="card" data-a="editS" data-id="${s.id}"><div class="dt plan time"><b>${esc(s.time || '—')}</b></div><span class="cm"><span class="t">${esc(S.P.get(s.p).name)}</span><span class="s">${esc(s.type || '')}</span></span></button>`; }).join('') || '<div class="empty">אין פגישות מתוכננות.</div>';
+  } else {
+    const miss = [...S.I.values()].filter(x => x.k === 's' && (x.status === 'done' && !(x.summary || '').trim() || x.status === 'plan' && x.date < t) && S.P.get(x.p)).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+    h = miss.map(s => `<button class="card" data-a="editS" data-id="${s.id}">${dateBlock(s.date)}<span class="cm"><span class="t">${esc(S.P.get(s.p).name)}</span><span class="s">${esc(s.time || '')} · ${s.status === 'plan' ? 'התאריך עבר, לעדכן אם התקיימה' : 'עוד אין סיכום'}</span></span><span class="badge bad">${s.status === 'plan' ? 'לעדכן' : 'לסכם'}</span></button>`).join('') || '<div class="empty">כל הפגישות שהתקיימו מסוכמות.</div>';
+  }
+  L.innerHTML = h;
+}
+const monthName = m => { const d = new Date(m + '-01T00:00'); return isNaN(d) ? m : d.toLocaleDateString('he-IL', {month:'long', year:'numeric'}); };
+function reportHtml() {
+  const m = S.rm || (S.rm = today().slice(0, 7)); const rows = []; let T = {held:0, ch:0, paid:0, cx:0};
+  for (const p of [...S.P.values()].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'))) {
+    const ss = sessionsOf(p.id).filter(x => (x.date || '').startsWith(m));
+    const held = ss.filter(x => x.status === 'done').length, cx = ss.filter(x => ['cancel','late','noshow'].includes(x.status)).length;
+    const ch = ss.filter(x => CHARGED.has(x.status)).reduce((a, x) => a + (+x.fee || 0), 0);
+    const paid = (p.payments || []).filter(x => (x.date || '').startsWith(m)).reduce((a, x) => a + (+x.amount || 0), 0);
+    if (!held && !cx && !ch && !paid) continue;
+    rows.push({p, held, cx, ch, paid}); T.held += held; T.cx += cx; T.ch += ch; T.paid += paid;
+  }
+  return `<div class="row" style="margin-bottom:14px"><input type="month" id="rm" value="${esc(m)}" style="width:auto">${rows.length ? '<button id="rPr">🖨️ הדפסת הדוח</button>' : ''}</div>
+    <div class="figs"><div class="fig"><div class="l">פגישות שהתקיימו</div><div class="n">${T.held}</div></div><div class="fig"><div class="l">חויב</div><div class="n">${money(T.ch)}</div></div><div class="fig key"><div class="l">התקבל</div><div class="n">${money(T.paid)}</div></div></div>
+    <div id="rtbl">${rows.length ? `<div class="tbl"><table><thead><tr><th>מטופל/ת</th><th>פגישות</th><th>ביטולים</th><th>חויב</th><th>שולם</th></tr></thead><tbody>${rows.map(r => `<tr data-a="open" data-id="${r.p.id}" style="cursor:pointer"><td>${esc(r.p.name)}</td><td>${r.held}</td><td>${r.cx}</td><td>${money(r.ch)}</td><td>${money(r.paid)}</td></tr>`).join('')}<tr><td><b>סה"כ</b></td><td><b>${T.held}</b></td><td><b>${T.cx}</b></td><td><b>${money(T.ch)}</b></td><td><b>${money(T.paid)}</b></td></tr></tbody></table></div>` : '<div class="empty">אין פגישות או תשלומים בחודש הזה.</div>'}</div>`;
+}
+
+/* ===================== SEARCH ===================== */
+const PFIELDS = [['name','שם'],['tz','תעודת זהות'],['phone','טלפון'],['birth','תאריך לידה'],['address','כתובת'],['start','תחילת טיפול'],['referral','הופנתה על ידי'],['reason','סיבת הפנייה'],['goals','מטרות הטיפול'],['emerg','איש קשר לחירום'],['emergPhone','טלפון לחירום'],['fee','מחיר לפגישה'],['payer','מי משלם'],['notes','הערות כלליות'],['consent','הסכמה לטיפול'],['guardian','אפוטרופוס / הורים'],['meds','תרופות'],['risk','הערכת סיכון'],['closing','סיכום טיפול']];
+function snip(text, q) {
+  const t = String(text || ''); const i = t.toLowerCase().indexOf(q.toLowerCase()); if (i < 0) return null;
+  const a = Math.max(0, i - 50), b = Math.min(t.length, i + q.length + 70);
+  return (a > 0 ? '…' : '') + esc(t.slice(a, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length, b)) + (b < t.length ? '…' : '');
+}
+function patientHits(pid, q) {
+  const p = S.P.get(pid), H = [];
+  for (const [k, l] of PFIELDS) { const s = snip(p[k], q); if (s) H.push({a:'tabDet', id:pid, label:'פרטים · ' + l, s}); }
+  const num = numbering(pid);
+  for (const x of sessionsOf(pid)) {
+    const lab = 'פגישה ' + (num.get(x.id) ? '#' + num.get(x.id) + ' ' : '') + '· ' + fd(x.date);
+    for (const [k, l] of [['summary','סיכום'],['personal','תרשומת אישית'],['trans','תמלול']]) { const s = snip(plain(x[k]), q); if (s) H.push({a:'editS', id:x.id, label:lab + ' · ' + l, s}); }
+    for (const f of x.files || []) { const s = snip(f.name, q); if (s) H.push({a:'editS', id:x.id, label:lab + ' · קובץ', s}); }
+  }
+  for (const a of analysesOf(pid)) { const s = snip(plain(a.content), q); if (s) H.push({a:'tabAn', id:pid, label:'ניתוח מקצועי · ' + (a.label || ''), s}); }
+  for (const v of supOf(pid)) { for (const [k, l] of [['content','תוכן'],['who','מדריך/ה']]) { const s = snip(plain(v[k]), q); if (s) H.push({a:'editV', id:v.id, label:'הדרכה · ' + fd(v.date) + ' · ' + l, s}); } }
+  for (const pm of p.payments || []) { const s = snip(pm.note, q); if (s) H.push({a:'editPay', id:pm.id, label:'תשלום · ' + fd(pm.date), s}); }
+  return H;
+}
+const hitsHtml = H => H.map(h => `<button class="card hit" data-a="${h.a}" data-id="${h.id}"><div class="s">${esc(h.label)}</div><div>${h.s}</div></button>`).join('');
+function globalSearch(q) {
+  let h = '', n = 0;
+  for (const p of [...S.P.values()].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'he'))) {
+    const H = patientHits(p.id, q); if (!H.length) continue; n += H.length;
+    h += `<div class="sec"><span class="av">${initials(p.name)}</span><h3>${esc(p.name)}${p.archived ? ' <span class="badge">ארכיון</span>' : ''}</h3><button class="link" data-a="open" data-id="${p.id}">לכרטיס</button></div>` + hitsHtml(H.slice(0, 8)) + (H.length > 8 ? `<p class="muted small">ועוד ${H.length - 8} תוצאות בכרטיס.</p>` : '');
+  }
+  return n ? `<p class="muted small" style="margin-top:12px">${n} תוצאות</p>` + h : '<div class="empty">לא נמצא.</div>';
+}
+
+/* ===================== PATIENT VIEW ===================== */
+function renderPatient() {
+  const p = S.P.get(S.pid); if (!p) { S.view = 'home'; return renderHome(); }
+  $('#hTitle').textContent = 'תיק טיפול'; $('#fab').classList.add('hidden');
+  const L = ledger(p.id), ss = sessionsOf(p.id), ans = analysesOf(p.id);
+  const tabs = [['sessions','יומן פגישות'],['analysis','🧠 ניתוח מקצועי' + (ans.length ? ' (' + ans.length + ')' : '')],['pay','תשלומים'],['sup','הדרכה'],['det','פרטים'],['files','קבצים']];
+  $('#main').innerHTML = `<button class="link back" data-a="home">${ic('back')} כל המטופלות</button>
+    <section class="hero"><div class="top"><span class="av big">${initials(p.name)}</span><div><h2>${esc(p.name)}</h2><div class="meta">${p.archived ? 'בארכיון' + (p.endDate ? ' מ-' + fd(p.endDate) : '') : (p.start ? 'בטיפול מ-' + fd(p.start) : 'בטיפול')} · ${ss.filter(s => s.status === 'done').length} פגישות${L.bal > 0 ? ' · חוב ' + money(L.bal) : ''}</div></div></div>
+      <div class="acts2"><button class="acc" data-a="newS">${ic('plus')} פגישה חדשה</button><button data-a="import">${ic('up')} ייבוא</button><button data-a="export">${ic('dl')} ייצוא</button><button data-a="${p.archived ? 'unarchive' : 'archive'}">${ic(p.archived ? 'unarch' : 'arch')} ${p.archived ? 'החזרה מהארכיון' : 'לארכיון'}</button></div>
+    </section>
+    ${searchBox('pq', 'חיפוש מילה בכל התיק של ' + esc(p.name))}<div id="phits"></div>
+    <div id="pbody"><div class="tabs" role="tablist">${tabs.map(([k,l]) => `<button role="tab" data-a="ptab" data-id="${k}" aria-selected="${S.ptab === k}">${l}</button>`).join('')}</div><div id="ptab"></div></div>`;
+  $('#pq').oninput = () => {
+    const q = $('#pq').value.trim();
+    if (q.length < 2) { $('#phits').innerHTML = ''; $('#pbody').classList.remove('hidden'); return; }
+    const H = patientHits(p.id, q); $('#pbody').classList.add('hidden');
+    $('#phits').innerHTML = H.length ? `<p class="muted small" style="margin-top:12px">${H.length} תוצאות</p>` + hitsHtml(H) : '<div class="empty" style="margin-top:12px">לא נמצא בתיק הזה.</div>';
+  };
+  ptab();
+}
+const SFILT = [['all','הכל'],['done','התקיימו'],['nos','חסר סיכום'],['plan','מתוכננות'],['other','ביטולים והיעדרויות']];
+const sfilter = (s, f) => f === 'done' ? s.status === 'done' : f === 'nos' ? (s.status === 'done' && !(s.summary || '').trim()) : f === 'plan' ? s.status === 'plan' : f === 'other' ? !['done','plan'].includes(s.status) : true;
+function sessCard(s, num, t) {
+  const cls = s.status === 'done' ? 'done' : s.status === 'plan' ? 'plan' : (s.status === 'cancel' ? '' : 'bad');
+  const nm = num.get(s.id) ? 'פגישה ' + num.get(s.id) : 'פגישה';
+  if (S.scmp) return `<button class="card cmp" data-a="editS" data-id="${s.id}"><span class="cd">${fd(s.date)}</span><span class="cx">${nm}${(s.summary || '').trim() ? ' · ' + esc(plain(s.summary).slice(0, 90)) : (s.status === 'done' ? ' · עוד אין סיכום' : '')}</span><span class="badge ${cls}">${STATUS[s.status] || ''}</span></button>`;
+  return `<button class="card" data-a="editS" data-id="${s.id}">${dateBlock(s.date, s.status === 'plan' ? 'plan' : '')}<span class="cm"><span class="row" style="gap:6px"><span class="t" style="flex:1">${nm} · ${fd(s.date)}${s.time ? ' · ' + esc(s.time) : ''}</span><span class="badge ${cls}">${STATUS[s.status] || ''}</span></span><span class="s">${esc(s.type || '')}${(s.trans || '').trim() ? ' · יש תמלול' : ''}${(s.files || []).length ? ' · ' + s.files.length + ' קבצים' : ''}${s.status === 'plan' && s.date < t ? ' · התאריך עבר, כדאי לעדכן סטטוס' : ''}</span>${(s.summary || '').trim() ? `<span class="prev">${fmt(s.summary)}</span>` : (s.status === 'done' ? '<span class="s" style="color:var(--bad)">עוד אין סיכום</span>' : '')}</span></button>`;
+}
+function renderSessions(p, el) {
+  const num = numbering(p.id), all = sessionsOf(p.id), t = today(), f = S.sf || 'all';
+  if (S.scmp === undefined) S.scmp = ls('cr_scmp') === '1';
+  if (!all.length) { el.innerHTML = '<div class="empty">עוד אין פגישות. לחצו על "+ פגישה חדשה".</div>'; return; }
+  let ss = all.filter(s => sfilter(s, f));
+  if (f === 'plan') {
+    const key = s => (s.date || '') + (s.time || '');
+    const fut = ss.filter(s => (s.date || '') >= t).sort((a, b) => key(a).localeCompare(key(b)));
+    const past = ss.filter(s => (s.date || '') < t);
+    ss = [...fut, ...past];
+  }
+  const nx = nextPlanned(p.id);
+  const years = [...new Set(ss.map(s => (s.date || '').slice(0, 4) || '—'))];
+  if (!S.syo || S.syoP !== p.id) { S.syoP = p.id; S.syo = new Set([...years.slice(0, 1), ...years.filter(y => y === t.slice(0, 4))]); }
+  const cnt = k => all.filter(s => sfilter(s, k)).length;
+  const byY = y => ss.filter(s => ((s.date || '').slice(0, 4) || '—') === y);
+  const yearBody = y => {
+    let h = '', m0 = '';
+    for (const s of byY(y)) {
+      const m = (s.date || '').slice(0, 7);
+      if (m !== m0) { m0 = m; const d = new Date((m || '2000-01') + '-01T00:00'); const n = byY(y).filter(x => (x.date || '').slice(0, 7) === m).length; h += `<h4 class="mh">${isNaN(d) ? 'ללא תאריך' : d.toLocaleDateString('he-IL', {month:'long', year:'numeric'})} · ${n}</h4>`; }
+      h += sessCard(s, num, t);
+    }
+    return h;
+  };
+  const nxHtml = nx ? `<div class="banner" style="margin:4px 0 12px;flex-direction:column;align-items:stretch"><b style="min-width:0">${nx.date === t ? 'הפגישה של היום' : 'הפגישה הקרובה'}</b>${sessCard(nx, num, t)}<button class="pri" data-a="editS" data-id="${nx.id}">${ic('edit')} פתיחה לכתיבה</button></div>` : '';
+  el.innerHTML = nxHtml + `<div class="sbar">${SFILT.map(([k,l]) => { const n = cnt(k); return (k === 'all' || n) ? `<button class="chip" data-sf="${k}" aria-pressed="${f === k}">${l}<span class="n">${n}</span></button>` : ''; }).join('')}<button class="chip" id="scmp" aria-pressed="${!!S.scmp}" style="margin-inline-start:auto">☰ תצוגה מקוצרת</button></div>
+    ${years.length > 1 ? `<div class="sbar">${years.map(y => `<button class="chip" data-jy="${y}">${y}<span class="n">${byY(y).length}</span></button>`).join('')}</div>` : ''}
+    ${ss.length ? years.map(y => `<details class="yr" data-y="${y}"${S.syo.has(y) ? ' open' : ''}><summary><span>${y === '—' ? 'ללא תאריך' : y} · ${byY(y).length} פגישות</span></summary><div class="yb">${S.syo.has(y) ? yearBody(y) : ''}</div></details>`).join('') : '<div class="empty">אין פגישות בסינון הזה.</div>'}`;
+  el.querySelectorAll('details.yr').forEach(dt => dt.addEventListener('toggle', () => { const y = dt.dataset.y; if (dt.open) { S.syo.add(y); const b = dt.querySelector('.yb'); if (!b.innerHTML) b.innerHTML = yearBody(y); } else S.syo.delete(y); }));
+  el.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { S.sf = b.dataset.sf; S.syo = null; renderSessions(p, el); });
+  el.querySelectorAll('[data-jy]').forEach(b => b.onclick = () => { const dt = el.querySelector(`details.yr[data-y="${b.dataset.jy}"]`); if (dt) { dt.open = true; setTimeout(() => dt.scrollIntoView({behavior:'smooth', block:'start'}), 30); } });
+  $('#scmp').onclick = () => { S.scmp = !S.scmp; ls('cr_scmp', S.scmp ? '1' : '0'); renderSessions(p, el); };
+}
+
+/* Dedicated AI Analysis Tab (synced with past sessions!) */
+function renderAnalysisTab(p, el) {
+  const ss = sessionsOf(p.id);
+  const num = numbering(p.id);
+  const ans = analysesOf(p.id);
+  const aiOn = isAiEnabled();
+  const hasKey = !!getGeminiKey();
+  el.innerHTML = `<div class="anBox">
+    <h3 style="font-size:19px;margin-bottom:8px">🧠 ניתוח מקצועי (מסונכרן עם טיפולי העבר)</h3>
+    <p class="pnote warn" style="margin:0 0 12px">לשונית זו נפרדת לגמרי מהסיכום הרשמי ומהתרשומת האישית, ואינה נכנסת לייצוא או להדפסה הרשמית. לפני כל שליחה תוצג אזהרת פרטיות ואישור. התוצאה היא <b>כלי עזר וטיוטה בלבד</b> — לא אבחנה רפואית.</p>
+    ${!aiOn ? `<div class="pnote warn" style="margin-bottom:12px">יכולות AI כבויות כרגע. להפעלה: <button class="link" data-a="openSettings">הגדרות ← כללי וגיבוי</button>.</div>` : (!hasKey ? `<div class="pnote" style="margin-bottom:12px">כדי להפעיל את הניתוח, חברו מפתח Gemini API דרך <button class="link" data-a="openSettings">הגדרות ← חיבורים</button>.</div>` : '')}
+    <div class="grid2" style="margin-bottom:12px">
+      <label>איזו פגישה לנתח?
+        <select id="an_s">
+          <option value="">ניתוח רוחבי של כל התהליך</option>
+          ${ss.map(s => `<option value="${s.id}">פגישה ${num.get(s.id) ? '#' + num.get(s.id) + ' ' : ''}· ${fd(s.date)}${(s.trans || '').trim() ? ' (כולל תמלול)' : ''}</option>`).join('')}
+        </select>
+      </label>
+      <label>כמה פגישות עבר לכלול כהקשר?
+        <select id="an_ctx">
+          <option value="only"${S.anCtx === 'only' ? ' selected' : ''}>פגישה זו בלבד (ללא עבר)</option>
+          <option value="5"${S.anCtx === '5' ? ' selected' : ''}>5 פגישות אחרונות</option>
+          <option value="10"${S.anCtx === '10' ? ' selected' : ''}>10 פגישות אחרונות</option>
+          <option value="all"${S.anCtx === 'all' ? ' selected' : ''}>כל הפגישות בתיק</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button class="pri" id="bRunAn"${!aiOn || !hasKey || !ss.length ? ' disabled' : ''}>${ic('spark')} הפקת ניתוח מקצועי</button>
+      <span id="anStat" class="muted small"></span>
+    </div>
+  </div>
+  ${ans.length ? ans.map(a => `<div class="anBox">
+    <div class="anMeta">
+      <span class="badge ${a.kind === 'cross' ? 'plan' : 'done'}">${a.kind === 'cross' ? 'ניתוח רוחבי' : 'ניתוח פגישה'}</span>
+      <b>${esc(a.label || '')}</b>
+      <span>· ${new Date(a.created).toLocaleString('he-IL')}</span>
+      <span>· כלל ${a.ctxCount || 1} פגישות</span>
+      <button type="button" class="link danger" style="margin-inline-start:auto" data-del-an="${a.id}">מחיקה</button>
+    </div>
+    <div class="anText">${fmt(a.content || '')}</div>
+  </div>`).join('') : '<div class="empty">עוד לא הופקו ניתוחים בתיק הזה.</div>'}`;
+  $('#an_ctx').onchange = e => { S.anCtx = e.target.value; };
+  if ($('#bRunAn')) {
+    $('#bRunAn').onclick = async () => {
+      if (!isAiEnabled()) return toast('יכולות AI כבויות בהגדרות.');
+      const sid = $('#an_s').value || null;
+      const ctx = $('#an_ctx').value;
+      const ok = await confirmAiSend('analysis');
+      if (!ok) return;
+      const btn = $('#bRunAn'); const st = $('#anStat');
+      btn.disabled = true; st.textContent = 'מנקה פרטים מזהים ומפיק ניתוח מקצועי…';
+      try {
+        const res = await runAiAnalysis(p.id, sid, ctx);
+        const sObj = sid ? S.I.get(sid) : null;
+        const lab = res.kind === 'cross' ? 'תמונת מצב רוחבית' : ('פגישה ' + (num.get(sid) ? '#' + num.get(sid) + ' ' : '') + '· ' + (sObj ? fd(sObj.date) : ''));
+        await saveItem({id: uid8(), k: 'a', p: p.id, created: Date.now(), sid: sid || '', kind: res.kind, ctxCount: res.count, label: lab, content: res.text});
+        toast('הניתוח נשמר מוצפן בלשונית ניתוח מקצועי.');
+        renderAnalysisTab(p, el);
+      } catch (e) {
+        st.textContent = ''; btn.disabled = false;
+        toast(e.message || 'הניתוח נכשל.', 5000);
+      }
+    };
+  }
+  el.querySelectorAll('[data-del-an]').forEach(b => b.onclick = async () => {
+    if (!await ask('למחוק את הניתוח המקצועי הזה?', 'מחיקה', true)) return;
+    if (await guard(async () => { await Store.delItem(b.dataset.delAn); S.I.delete(b.dataset.delAn); }, 'נמחק')) renderAnalysisTab(p, el);
+  });
+}
+
+function ptab() {
+  const p = S.P.get(S.pid), el = $('#ptab'), k = S.ptab;
+  if (k === 'sessions') renderSessions(p, el);
+  else if (k === 'analysis') renderAnalysisTab(p, el);
+  else if (k === 'pay') {
+    const L = ledger(p.id);
+    const rows = [...L.ch.map(s => ({d:s.date, t:'חיוב · ' + (STATUS[s.status] || ''), a:-(+s.fee || 0), act:'editS', id:s.id})), ...(p.payments || []).map(x => ({d:x.date, t:'תשלום · ' + (x.method || '') + (x.note ? ' · ' + x.note : ''), a:+x.amount || 0, act:'editPay', id:x.id}))].sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+    el.innerHTML = `<div class="figs"><div class="fig"><div class="l">חויב</div><div class="n">${money(L.charged)}</div></div><div class="fig"><div class="l">שולם</div><div class="n">${money(L.paid)}</div></div><div class="fig key"><div class="l">${L.bal > 0 ? 'יתרת חוב' : L.bal < 0 ? 'זכות (שולם מראש)' : 'יתרה'}</div><div class="n">${money(Math.abs(L.bal))}</div></div></div>
+      <div class="row" style="margin-bottom:12px"><button class="pri" data-a="newPay">${ic('plus')} תשלום</button><span class="muted small">מחיר לפגישה: ${p.fee ? money(p.fee) : 'לא הוגדר'}${p.payer ? ' · משלם/ת: ' + esc(p.payer) : ''}</span></div>
+      ${rows.length ? `<div class="tbl"><table><thead><tr><th>תאריך</th><th>פירוט</th><th>סכום</th></tr></thead><tbody>${rows.map(r => `<tr data-a="${r.act}" data-id="${r.id}" style="cursor:pointer"><td>${fd(r.d)}</td><td>${esc(r.t)}</td><td style="color:${r.a < 0 ? 'var(--bad)' : 'var(--good)'};white-space:nowrap">${r.a < 0 ? '−' : '+'}${money(Math.abs(r.a))}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">פגישות שהתקיימו, בוטלו מאוחר או ללא הגעה נכנסות כאן לחיוב לפי המחיר לפגישה.</div>'}`;
+  } else if (k === 'sup') {
+    const vs = supOf(p.id);
+    el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="pri" data-a="newV">${ic('plus')} הדרכה</button></div>` +
+      (vs.map(v => `<button class="card" data-a="editV" data-id="${v.id}">${dateBlock(v.date)}<span class="cm"><span class="row" style="gap:6px"><span class="t" style="flex:1">הדרכה</span>${v.who ? `<span class="badge">${esc(v.who)}</span>` : ''}</span><span class="prev">${fmt(v.content || '')}</span></span></button>`).join('') || '<div class="empty">כאן נרשמת הדרכה מקצועית שקיבלתם על הטיפול הזה.</div>');
+  } else if (k === 'det') {
+    el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="pri" data-a="editP">${ic('edit')} עריכת פרטים</button></div><dl class="det">${PFIELDS.filter(([f]) => f !== 'name').map(([f,l]) => `<dt>${l}</dt><dd>${f === 'fee' ? (p.fee ? money(p.fee) : '—') : (['birth','start'].includes(f) ? (fd(p[f]) || '—') : (esc(p[f]) || '—'))}</dd>`).join('')}</dl>`;
+  } else {
+    const all = sessionsOf(p.id).flatMap(s => (s.files || []).map((f, i) => ({s, f, i})));
+    el.innerHTML = all.length ? `<ul class="files">${all.map(({s,f,i}) => `<li><span>${esc(f.name)} <span class="muted small">· ${fd(s.date)} · ${kb(f.size || 0)}</span></span><button data-a="openF" data-id="${s.id}" data-i="${i}">פתיחה</button></li>`).join('')}</ul>` : '<div class="empty">קבצים מצרפים מתוך חלון הפגישה (נשמרים מוצפנים במכשיר זה).</div>';
+  }
+}
+
+/* ===================== MODAL, AUTOSAVE & OUTBOX ===================== */
+function openModal(html) {
+  $('#sheet').classList.remove('wide'); $('#sheet').onclick = null;
+  $('#sheet').innerHTML = '<button type="button" class="x" id="mX" aria-label="סגירה"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' + html;
+  $('#mX').onclick = tryClose; S.onClose = null; S.closeFail = 0;
+  $('#ov').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  const f = $('#sheet').querySelector('input:not([type=file]),textarea,select');
+  if (f && matchMedia('(min-width:760px)').matches) f.focus();
+}
+function closeViewer() { $('#ov2').classList.add('hidden'); $('#sheet2').innerHTML = ''; }
+function closeModal() { S.onClose = null; S.ctl = null; S.closeFail = 0; closeViewer(); $('#ov').classList.add('hidden'); $('#sheet').innerHTML = ''; document.body.style.overflow = ''; }
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') tryClose(); });
+$('#ov2').addEventListener('click', e => { if (e.target.id === 'ov2') closeViewer(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#ov2').classList.contains('hidden')) closeViewer(); else if (!$('#ov').classList.contains('hidden')) tryClose(); });
+async function tryClose() {
+  const f = S.onClose; if (!f) return closeModal(); if (S.closing) return; S.closing = 1; let r = true;
+  try { r = await f(); } catch (x) { r = false; } S.closing = 0;
+  if (r === 'local') { toast('אין חיבור כרגע. הרישום נשמר במכשיר ויעלה לענן כשהחיבור יחזור.', 5000); r = true; }
+  if (r !== true && !S.closeFail) { S.closeFail = 1; toast(typeof r === 'string' ? r : 'השינויים האחרונים לא נשמרו. לחצו שוב כדי לצאת בלי לשמור.', 5000); return; }
+  closeModal(); render();
+}
+const obPre = () => 'cr_ob_' + S.uid + '_';
+async function obPut(k, obj) { if (!S.key || !obj || !obj.id) return false; try { const c = {...obj}; delete c._u; const e = await encObj(S.key, c); localStorage.setItem(obPre() + obj.id, JSON.stringify({k, t: Date.now(), iv: e.iv, ct: e.ct})); return true; } catch (x) { return false; } }
+function obDel(id, before) { try { const r = localStorage.getItem(obPre() + id); if (!r) return; if (before && JSON.parse(r).t > before) return; localStorage.removeItem(obPre() + id); } catch (x) {} }
+function obKeys() { try { const o = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(obPre())) o.push(k); } return o; } catch (x) { return []; } }
+async function obSync() {
+  if (!S.key || S.obBusy) return; const ks = obKeys(); if (!ks.length) return; S.obBusy = 1; let n = 0;
+  try {
+    for (const k of ks) {
+      let r; try { r = JSON.parse(localStorage.getItem(k)); } catch (x) { continue; } if (!r) continue;
+      const id = k.slice(obPre().length); let o; try { o = await decObj(S.key, r); } catch (x) { continue; } o.id = id;
+      const cur = r.k === 'P' ? S.P.get(id) : S.I.get(id); if (cur && cur._u && cur._u > r.t) { obDel(id, r.t); continue; }
+      try { if (r.k === 'P') await savePatient(o); else await saveItem(o); obDel(id, r.t); n++; } catch (x) { break; }
+    }
+  } finally { S.obBusy = 0; }
+  if (n) { toast('עודכנו ' + n + ' רשומות שנשמרו זמנית במכשיר.'); if ($('#ov').classList.contains('hidden')) render(); }
+}
+addEventListener('online', () => { if (S.ctl) S.ctl.flush(); obSync(); });
+function autoSave(form, saveFn, snap) {
+  let t = null, ts = null, dirty = false, running = null; const st = form.querySelector('.astat');
+  const set = (x, c) => { if (st) { st.textContent = x; st.className = 'astat ' + (c || ''); } };
+  const local = async () => { clearTimeout(ts); ts = null; if (!snap || !form.isConnected) return false; const o = snap(); return o ? obPut(o.k, o.obj) : false; };
+  const run = async () => {
+    clearTimeout(t); t = null; while (running) await running; if (!dirty) return true; if (!form.isConnected || !S.key) return false; dirty = false; set('שומר…');
+    const t0 = Date.now(), o = snap && snap();
+    running = (async () => {
+      try { const r = await saveFn(); if (typeof r === 'string') { dirty = true; set(r, 'bad'); return r; } if (o) obDel(o.obj.id, t0); set('נשמר ✓', 'ok'); return true; }
+      catch (e) { dirty = true; if (snap && await local()) { set('נשמר במכשיר ✓', 'bad'); return 'local'; } set('לא נשמר, בדקו חיבור', 'bad'); return false; }
+    })();
+    const r = await running; running = null; return r;
+  };
+  const mark = () => { dirty = true; set(''); clearTimeout(t); t = setTimeout(run, 1000); if (snap && !ts) ts = setTimeout(local, 300); };
+  form.addEventListener('input', e => { if (e.target.type !== 'file') mark(); });
+  form.addEventListener('change', e => { if (e.target.type !== 'file') mark(); });
+  form.addEventListener('submit', e => { e.preventDefault(); run(); });
+  const c = {mark, flush: run, dirty: () => dirty}; S.ctl = c; return c;
+}
+const DONE = '<span class="astat"></span><button type="button" class="pri done" id="mDone">✓ סיום ויציאה</button>';
+const v = id => ($('#' + id)?.value ?? '').trim();
+const opt = (arr, cur) => arr.map(([k,l]) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(l)}</option>`).join('');
+function ask(text, yes, danger) {
+  return new Promise(r => {
+    openModal(`<h3>${esc(text)}</h3><div class="acts"><button class="${danger ? 'pri danger' : 'pri'}" id="mYes">${esc(yes)}</button><button id="mNo">ביטול</button></div>`);
+    $('#mYes').onclick = () => { closeModal(); r(true); };
+    $('#mNo').onclick = () => { closeModal(); r(false); };
+  });
+}
+function askCode(text) {
+  return new Promise(r => {
+    openModal(`<h3>${esc(text)}</h3><form id="fK" class="stack" autocomplete="off"><label>כדי למחוק, הכניסו את הקוד האישי<input id="kd" type="password" inputmode="numeric" required></label><div id="kerr" style="color:var(--bad)"></div><div class="acts"><button class="pri danger" type="submit">מחיקה</button><button type="button" id="mNo">ביטול</button></div></form>`);
+    $('#kd').focus(); $('#mNo').onclick = () => { closeModal(); r(false); };
+    $('#fK').onsubmit = async e => {
+      e.preventDefault();
+      try { const raw = await rawFromVault(S.vault, $('#kd').value); raw.fill(0); closeModal(); r(true); }
+      catch (x) { $('#kerr').textContent = 'הקוד לא נכון.'; $('#kd').value = ''; }
+    };
+  });
+}
+
+/* ===================== PATIENT / SESSION / SUP / PAY FORMS ===================== */
+function patientForm(p) {
+  p = p || {}; const isNew = !p.id;
+  openModal(`<h3>${isNew ? 'מטופל/ת חדש/ה' : 'עריכת פרטים'}</h3><form id="fP" class="stack">
+    <label>שם מלא *<input id="p_name" value="${esc(p.name)}" required></label>
+    <div class="grid2"><label>תעודת זהות<input id="p_tz" inputmode="numeric" value="${esc(p.tz)}"></label><label>טלפון<input id="p_phone" type="tel" value="${esc(p.phone)}"></label>
+    <label>תאריך לידה<input id="p_birth" type="date" value="${esc(p.birth)}"></label><label>תחילת טיפול<input id="p_start" type="date" value="${esc(p.start || (isNew ? today() : ''))}"></label></div>
+    <label>כתובת<input id="p_address" value="${esc(p.address)}"></label>
+    <label>הופנתה על ידי<input id="p_referral" value="${esc(p.referral)}"></label>
+    <label>סיבת הפנייה<textarea id="p_reason" style="min-height:76px">${esc(p.reason)}</textarea></label>
+    <label>מטרות הטיפול<textarea id="p_goals" style="min-height:76px">${esc(p.goals)}</textarea></label>
+    <div class="grid2"><label>איש קשר לחירום<input id="p_emerg" value="${esc(p.emerg)}"></label><label>טלפון לחירום<input id="p_emergPhone" type="tel" value="${esc(p.emergPhone)}"></label>
+    <label>מחיר לפגישה (₪)<input id="p_fee" type="number" inputmode="decimal" min="0" value="${esc(p.fee)}"></label><label>מי משלם<input id="p_payer" value="${esc(p.payer)}" placeholder="המטופל/ת, הורה, גוף מממן…"></label></div>
+    <label>הערות כלליות<textarea id="p_notes" style="min-height:76px">${esc(p.notes)}</textarea></label>
+    <label>הסכמה לטיפול<input id="p_consent" value="${esc(p.consent)}" placeholder="למשל: נחתמה הסכמה ב-1.1.2027"></label>
+    <label>אפוטרופוס / הורים<input id="p_guardian" value="${esc(p.guardian)}" placeholder="שם, קשר, טלפון"></label>
+    <label>תרופות<textarea id="p_meds" style="min-height:60px">${esc(p.meds)}</textarea></label>
+    <label>הערכת סיכון<textarea id="p_risk" style="min-height:60px" placeholder="תאריך, הערכה ומה הוחלט">${esc(p.risk)}</textarea></label>
+    <div class="acts">${DONE}</div></form>`);
+  const id = p.id || uid8(); let made = !isNew;
+  const bP = () => { const cur = S.P.get(id) || p; const n = {...cur, id, created: cur.created || Date.now(), payments: cur.payments || [], archived: !!cur.archived}; for (const [k] of PFIELDS) if (k !== 'closing') n[k] = v('p_' + k); n.fee = n.fee ? +n.fee : ''; return n; };
+  const ctl = autoSave($('#fP'), async () => { if (!v('p_name')) return 'כדי לשמור צריך שם'; await savePatient(bP()); made = true; }, () => v('p_name') ? {k:'P', obj: bP()} : null);
+  S.onClose = async () => { const r = await ctl.flush(); if (r === true && isNew && made) { S.view = 'patient'; S.pid = id; S.ptab = 'sessions'; } return r; };
+  $('#mDone').onclick = tryClose;
+}
+
+/* Browser speech helpers (short dictation & read-aloud) */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let _rec = null, _recTo = null;
+function toggleDict(btn) {
+  if (!SR) return toast('הכתבה מהירה זמינה בדפדפן Chrome במחשב ובאנדרואיד.');
+  const target = btn.dataset.mic; const ta = document.getElementById(target); if (!ta) return;
+  if (_rec) { _rec.stop(); return; }
+  _rec = new SR(); _rec.lang = 'he-IL'; _rec.continuous = false; _rec.interimResults = true; _recTo = target;
+  btn.classList.add('on'); btn.textContent = '⏹ עצירה';
+  _rec.onresult = e => {
+    let fin = '', part = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += e.results[i][0].transcript; else part += e.results[i][0].transcript; }
+    const l = $('#live'); if (l) l.textContent = part;
+    if (fin) { ta.value = (ta.value && !/\s$/.test(ta.value) ? ta.value + ' ' : ta.value) + fin.trim(); ta.dispatchEvent(new Event('input', {bubbles:true})); }
+  };
+  _rec.onend = _rec.onerror = () => { _rec = null; btn.classList.remove('on'); btn.textContent = '🎤 הכתבה'; const l = $('#live'); if (l) l.textContent = ''; };
+  try { _rec.start(); } catch (e) { _rec = null; }
+}
+function say(text, btn) {
+  text = plain(text).trim(); if (!text) return toast('אין מה להקריא.');
+  if (!('speechSynthesis' in window)) return toast('ההקראה אינה זמינה במכשיר הזה.');
+  const ss = speechSynthesis;
+  if (ss.speaking) { ss.cancel(); if (btn) { btn.textContent = '🔊 הקראה'; btn.classList.remove('on'); } return; }
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'he-IL';
+  const hv = ss.getVoices().find(x => /^he|^iw/i.test(x.lang)); if (hv) u.voice = hv;
+  u.onend = u.onerror = () => { if (btn) { btn.textContent = '🔊 הקראה'; btn.classList.remove('on'); } };
+  ss.speak(u); if (btn) { btn.textContent = '⏹ עצירה'; btn.classList.add('on'); }
+}
+function wrapSel(ta, m) {
+  const a = ta.selectionStart, b = ta.selectionEnd, t = ta.value;
+  if (a === b) { ta.value = t.slice(0, a) + m + m + t.slice(b); ta.selectionStart = ta.selectionEnd = a + m.length; }
+  else { ta.value = t.slice(0, a) + m + t.slice(a, b) + m + t.slice(b); ta.selectionStart = a; ta.selectionEnd = b + 2 * m.length; }
+  ta.focus();
+}
+function bullet(ta) { const a = ta.selectionStart, t = ta.value; const l0 = t.lastIndexOf('\n', a - 1) + 1; ta.value = t.slice(0, l0) + '• ' + t.slice(l0); ta.selectionStart = ta.selectionEnd = a + 2; ta.focus(); }
+function toolbar(target, full) {
+  return `<div class="tb" data-tb="${target}"><button type="button" data-f="b" title="הדגשה"><b>B</b></button><button type="button" data-f="m" title="סימון"><mark>סימון</mark></button><button type="button" data-f="l" title="רשימה">• רשימה</button>${target === 's_summary' ? '<button type="button" data-f="t">תבנית</button>' : ''}<span class="sp"></span>${SR ? `<button type="button" data-mic="${target}">🎤 הכתבה</button>` : ''}<button type="button" data-say>🔊 הקראה</button>${full ? '<button type="button" data-f="w">⛶ מסך כתיבה</button>' : ''}</div>`;
+}
+function bindToolbars(root) {
+  root.querySelectorAll('[data-tb]').forEach(tb => {
+    const ta = document.getElementById(tb.dataset.tb);
+    tb.addEventListener('mousedown', e => { if (e.target.closest('[data-f]')) e.preventDefault(); });
+    tb.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.f === 'b') wrapSel(ta, '**');
+      else if (b.dataset.f === 'm') wrapSel(ta, '==');
+      else if (b.dataset.f === 'l') bullet(ta);
+      else if (b.dataset.f === 't') { ta.value = ta.value.trim() ? ta.value + '\n\n' + TEMPLATE : TEMPLATE; ta.focus(); }
+      else if (b.dataset.f === 'w') { const f = ta.closest('form'); const on = f.classList.toggle('writing'); b.textContent = on ? '⛶ חזרה לטופס' : '⛶ מסך כתיבה'; if (on) ta.focus(); }
+      else if (b.dataset.mic !== undefined) toggleDict(b);
+      else if (b.dataset.say !== undefined) say(ta.value, b);
+      if (/^[bmlt]$/.test(b.dataset.f || '')) ta.dispatchEvent(new Event('input', {bubbles:true}));
+    };
+  });
+}
+
+function sessionForm(s) {
+  const p = S.P.get(s.p); const isNew = !s.id; const files = [...(s.files || [])];
+  openModal(`<h3>${isNew ? 'פגישה חדשה' : 'פגישה'} · ${esc(p.name)}</h3><form id="fS" class="stack">
+    <div class="grid2 nw"><label>תאריך<input id="s_date" type="date" value="${esc(s.date || today())}" required></label><label>שעה<input id="s_time" type="time" value="${esc(s.time || '')}"></label>
+    <label>סוג<select id="s_type">${opt(TYPES.map(t => [t,t]), s.type || TYPES[0])}</select></label><label>סטטוס<select id="s_status">${opt(Object.entries(STATUS), s.status || 'done')}</select></label></div>
+    ${isNew ? `<div class="nw row" style="gap:12px"><label class="chk" style="flex:1"><input type="checkbox" id="s_rep"> פגישה קבועה: ליצור גם את הפגישות של השבועות הבאים</label><select id="s_repn" style="width:auto">${opt([['4','4 שבועות'],['8','8 שבועות'],['12','12 שבועות'],['20','20 שבועות']], '8')}</select></div>` : ''}
+    <div><label for="s_summary">סיכום הפגישה (הרשומה הרשמית)</label>${toolbar('s_summary', 1)}<textarea id="s_summary" style="min-height:200px">${esc(s.summary)}</textarea><div class="live nw" id="live"></div></div>
+    <details class="box nw"${(s.trans || '').trim() ? ' open' : ''}><summary>🎙️ ייבוא הקלטה ותמלול</summary>
+      <p class="pnote" style="margin:0 0 10px">הקליטו באפליקציית "מקליט קול" בטלפון (לא נעצר בשתיקות או בשיחות), וייבאו כאן את הקובץ (M4A, MP3, OGG, AAC, FLAC, WebM, WAV). הטקסט חוזר מוצפן לתיק, וקובץ השמע אינו נשמר בענן.</p>
+      <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="s_tc"${s.transConsent ? ' checked' : ''}><span>ניתנה הסכמה מפורשת להקלטה ולתמלול הפגישה</span></label>
+      <div class="row" style="margin-bottom:8px">
+        <button type="button" class="pri" id="bImpAud">🎙️ בחירת הקלטה ותמלול</button>
+        <input type="file" id="s_aud" accept=".m4a,.mp3,.ogg,.opus,.aac,.flac,.webm,.wav,audio/*" hidden>
+        <span id="audStat" class="muted small"></span>
+      </div>
+      <textarea id="s_trans" style="min-height:160px" placeholder="כאן יופיע התמלול (או הדביקו תמלול ידנית)">${esc(s.trans)}</textarea>
+    </details>
+    <div class="nw"><label for="s_personal">תרשומת אישית</label>${toolbar('s_personal', 0)}<textarea id="s_personal" style="min-height:100px">${esc(s.personal)}</textarea></div>
+    <p class="pnote nw">תרשומת אישית היא מחשבות שלך, ולפי חוק זכויות החולה אינה חלק מהרשומה הרפואית. היא לא נכנסת לייצוא ולהדפסה אלא אם תבחרו בכך.</p>
+    <label class="nw">חיוב לפגישה (₪)<input id="s_fee" type="number" inputmode="decimal" min="0" value="${esc(s.fee !== undefined && s.fee !== '' ? s.fee : (p.fee || ''))}"></label>
+    ${(s.hist || []).length ? `<details class="nw"><summary>🕘 גרסאות קודמות של הסיכום (${s.hist.length})</summary><div class="stack" style="margin-top:8px">${s.hist.map((h, i) => `<div class="pnote"><b>${new Date(h.t).toLocaleString('he-IL')}</b><div style="white-space:pre-wrap;margin:6px 0">${esc(h.summary || '')}</div>${(h.personal || '').trim() ? `<div class="muted small" style="white-space:pre-wrap">תרשומת אישית: ${esc(h.personal)}</div>` : ''}<button type="button" data-hv="${i}">החזרת הנוסח הזה</button></div>`).join('')}</div></details>` : ''}
+    <div class="nw"><label>קבצים מצורפים (נשמרים מוצפנים במכשיר זה)</label><ul class="files" id="flist"></ul><input type="file" id="s_file" multiple style="margin-top:8px"></div>
+    <div class="acts">${DONE}<button type="button" id="sGoAn"${s.id ? '' : ' hidden'}>🧠 לניתוח מקצועי</button><button type="button" id="sPrint"${s.id ? '' : ' hidden'}>🖨️ הדפסה</button><button type="button" class="danger" id="sDel"${s.id ? '' : ' hidden'}>מחיקה</button></div></form>`);
+  $('#sheet').classList.add('wide'); bindToolbars($('#fS'));
+  const id = s.id || uid8(); let made = !isNew, repDone = false;
+  const drawFiles = () => {
+    $('#flist').innerHTML = files.map((f, i) => `<li><span>${esc(f.name)} <span class="muted small">${kb(f.size || 0)}</span></span><button type="button" data-o="${i}">פתיחה</button><button type="button" class="danger" data-r="${i}">הסרה</button></li>`).join('');
+  };
+  drawFiles();
+  $('#flist').onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.o !== undefined) openBlobFile(files[+b.dataset.o]);
+    if (b.dataset.r !== undefined) { const rem = files.splice(+b.dataset.r, 1)[0]; if (rem.aid) await Store.delBlob(rem.aid); drawFiles(); ctl.mark(); }
+  };
+  const orig = {summary: s.summary || '', personal: s.personal || '', at: s._u || s.created || 0}; let histDone = false;
+  const build = () => ({
+    ...s, id, k: 's', created: s.created || Date.now(),
+    date: v('s_date'), time: v('s_time'), type: v('s_type'), status: v('s_status'),
+    summary: $('#s_summary').value, personal: $('#s_personal').value, trans: $('#s_trans').value,
+    transConsent: $('#s_tc').checked, fee: v('s_fee') === '' ? '' : +v('s_fee'), files: [...files]
+  });
+  const ctl = autoSave($('#fS'), async () => {
+    const n = build();
+    if (!histDone && !isNew && (orig.summary || orig.personal) && (n.summary !== orig.summary || n.personal !== orig.personal)) { n.hist = [{t: orig.at || Date.now(), summary: orig.summary, personal: orig.personal}, ...(s.hist || [])].slice(0, 30); histDone = true; }
+    await saveItem(n); Object.assign(s, n); made = true;
+    $('#sDel').hidden = false; $('#sPrint').hidden = false; $('#sGoAn').hidden = false;
+  }, () => ({k:'I', obj: build()}));
+
+  $('#s_file').onchange = async e => {
+    for (const f of e.target.files) {
+      if (f.size > 20 * 1048576) { toast('הקובץ ' + f.name + ' גדול מ-20MB.'); continue; }
+      const enc = await encBytes(S.key, new Uint8Array(await f.arrayBuffer()));
+      const aid = 'bl_' + uid8(); await Store.putBlob(aid, enc.ct);
+      files.push({aid, iv: enc.iv, name: f.name, mime: f.type || '', size: f.size});
+      ctl.mark(); drawFiles();
+    }
+    e.target.value = '';
+  };
+
+  /* Audio import & transcription */
+  $('#bImpAud').onclick = () => {
+    if (!isAiEnabled()) return toast('יכולות AI כבויות בהגדרות.', 4000);
+    if (!$('#s_tc').checked) return toast('קודם יש לסמן הסכמה מפורשת להקלטה ולתמלול.', 4000);
+    if (!getGeminiKey()) return toast('כדי לתמלל, חברו מפתח תמלול בהגדרות ← חיבורים וסנכרון.', 4500);
+    $('#s_aud').click();
+  };
+  $('#s_aud').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (!isAiEnabled()) return toast('יכולות AI כבויות בהגדרות.', 4000);
+    const ok = await confirmAiSend('audio');
+    if (!ok) return;
+    const btn = $('#bImpAud'), st = $('#audStat');
+    btn.disabled = true; S.busy = (S.busy || 0) + 1;
+    try {
+      const txt = await transcribeAudio(f, msg => { st.textContent = msg; });
+      const ta = $('#s_trans');
+      ta.value = ta.value.trim() ? ta.value.trim() + '\n\n' + txt : txt;
+      ta.dispatchEvent(new Event('input', {bubbles:true}));
+      await ctl.flush();
+      st.textContent = '✓ התמלול הושלם ונשמר מוצפן. מומלץ למחוק את קובץ השמע המקורי מהטלפון.';
+      toast('התמלול הושלם ונשמר בתיק.', 5000);
+    } catch (err) {
+      st.textContent = ''; toast(err.message || 'התמלול נכשל.', 6000);
+    } finally {
+      S.busy--; btn.disabled = false;
+    }
+  };
+
+  S.onClose = async () => {
+    if (_rec) _rec.stop();
+    const r = await ctl.flush(); if (r !== true) return r;
+    if (isNew && !made) { toast('הפגישה לא נשמרה, כי לא נכתב או שונה בה כלום.', 4500); return true; }
+    if (isNew && made && !repDone && $('#s_rep')?.checked) {
+      repDone = true; const k = +v('s_repn') || 8; let c = 0;
+      for (let i = 1; i < k; i++) {
+        const d = new Date(s.date + 'T00:00'); d.setDate(d.getDate() + 7 * i);
+        const ds = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        try { await saveItem({id: uid8(), k:'s', p: s.p, created: Date.now(), date: ds, time: s.time, type: s.type, status: 'plan', summary: '', personal: '', trans: '', fee: s.fee, files: []}); c++; } catch (x) { break; }
+      }
+      if (c) toast('נוספו ' + c + ' פגישות קבועות.');
+    }
+    return true;
+  };
+  $('#fS').querySelectorAll('[data-hv]').forEach(bt => bt.onclick = () => { const h = s.hist[+bt.dataset.hv]; s.hist = [{t: Date.now(), summary: $('#s_summary').value, personal: $('#s_personal').value}, ...s.hist].slice(0, 30); histDone = true; $('#s_summary').value = h.summary || ''; $('#s_personal').value = h.personal || ''; $('#s_summary').dispatchEvent(new Event('input', {bubbles: true})); toast('הנוסח הוחזר. הנוסח שהיה לפניו נשמר בגרסאות.', 4000); });
+  $('#mDone').onclick = tryClose;
+  $('#sGoAn').onclick = async () => { await ctl.flush(); closeModal(); S.ptab = 'analysis'; render(); };
+  $('#sPrint').onclick = async () => { await ctl.flush(); printSession(s); };
+  $('#sDel').onclick = async () => {
+    await ctl.flush(); if (!made) return;
+    if (!await askCode('למחוק את הפגישה מ-' + (fd(s.date) || '') + ' עם הסיכום והקבצים שלה?')) return sessionForm(s);
+    if (await guard(async () => { await Store.delItem(s.id); for (const f of s.files || []) if (f.aid) await Store.delBlob(f.aid); S.I.delete(s.id); }, 'הפגישה נמחקה')) render();
+  };
+}
+
+async function openBlobFile(f) {
+  if (!f || !f.aid) return toast('הקובץ אינו זמין במכשיר זה.');
+  try {
+    const ct = await Store.getBlob(f.aid);
+    if (!ct) return toast('הקובץ שמור במכשיר שבו צורף.');
+    const bytes = await decBytes(S.key, {iv: f.iv, ct});
+    const blob = new Blob([bytes], {type: f.mime || 'application/octet-stream'});
+    const url = URL.createObjectURL(blob); S.urls.push(url);
+    const img = (f.mime || '').startsWith('image/');
+    $('#sheet2').innerHTML = `<h3>${esc(f.name)}</h3><div class="viewer">${img ? `<img src="${url}" alt="${esc(f.name)}">` : `<p class="muted">${kb(f.size || blob.size)}. אפשר לשמור למכשיר ולפתוח שם.</p>`}</div><div class="acts"><button class="pri" id="fSave">שמירה למכשיר</button><button id="vClose">סגירה</button></div>`;
+    $('#ov2').classList.remove('hidden');
+    $('#vClose').onclick = closeViewer;
+    $('#fSave').onclick = () => downloadBlob(f.name, blob);
+  } catch (e) { toast('לא הצלחתי לפתוח את הקובץ.', 4000); }
+}
+
+function supForm(x) {
+  const p = S.P.get(x.p); const isNew = !x.id;
+  openModal(`<h3>הדרכה · ${esc(p.name)}</h3><form id="fV" class="stack"><div class="grid2"><label>תאריך<input id="v_date" type="date" value="${esc(x.date || today())}"></label><label>מדריך/ה<input id="v_who" value="${esc(x.who)}"></label></div><label>מה עלה בהדרכה<textarea id="v_content" style="min-height:220px">${esc(x.content)}</textarea></label><div class="acts">${DONE}<button type="button" class="danger" id="vDel"${isNew ? ' hidden' : ''}>מחיקה</button></div></form>`);
+  const id = x.id || uid8();
+  const bV = () => ({...x, id, k: 'v', created: x.created || Date.now(), date: v('v_date'), who: v('v_who'), content: $('#v_content').value});
+  const ctl = autoSave($('#fV'), async () => { const n = bV(); await saveItem(n); Object.assign(x, n); $('#vDel').hidden = false; }, () => ({k:'I', obj: bV()}));
+  S.onClose = ctl.flush; $('#mDone').onclick = tryClose;
+  $('#vDel').onclick = async () => { await ctl.flush(); if (!x.id) return; if (!await askCode('למחוק את רישום ההדרכה?')) return supForm(x); if (await guard(async () => { await Store.delItem(x.id); S.I.delete(x.id); }, 'נמחק')) render(); };
+}
+
+function payForm(pm) {
+  const p = S.P.get(S.pid); pm = pm || {}; const isNew = !pm.id;
+  openModal(`<h3>תשלום · ${esc(p.name)}</h3><form id="fPay" class="stack"><div class="grid2"><label>תאריך<input id="y_date" type="date" value="${esc(pm.date || today())}"></label><label>סכום (₪)<input id="y_amount" type="number" inputmode="decimal" min="0" value="${esc(pm.amount ?? (p.fee || ''))}" required></label><label>אמצעי תשלום<select id="y_method">${opt(METHODS.map(m => [m,m]), pm.method || METHODS[0])}</select></label><label>הערה<input id="y_note" value="${esc(pm.note)}" placeholder="למשל: על חודש טבת"></label></div><div class="acts">${DONE}<button type="button" id="yRc"${isNew ? ' hidden' : ''}>🖨️ אישור תשלום</button><button type="button" class="danger" id="yDel"${isNew ? ' hidden' : ''}>מחיקה</button></div></form>`);
+  const id = pm.id || uid8();
+  const bY = () => { const n = {id, date: v('y_date'), amount: +v('y_amount') || 0, method: v('y_method'), note: v('y_note')}; const cur = S.P.get(p.id) || p; const list = cur.payments || []; return {n, pt: {...cur, payments: list.some(x => x.id === id) ? list.map(x => x.id === id ? n : x) : [...list, n]}}; };
+  const ctl = autoSave($('#fPay'), async () => { const {n} = bY(); const cur = (await freshP(p.id)) || S.P.get(p.id) || p; const list = cur.payments || []; await savePatient({...cur, payments: list.some(x => x.id === id) ? list.map(x => x.id === id ? n : x) : [...list, n]}); Object.assign(pm, n); $('#yDel').hidden = false; $('#yRc').hidden = false; }, () => ({k:'P', obj: bY().pt}));
+  let paySaved = !isNew;
+  S.onClose = async () => { if (!paySaved && !ctl.dirty()) { toast('התשלום לא נשמר.', 3500); return true; } const r = await ctl.flush(); if (r === true || r === 'local') paySaved = true; return r; };
+  if (isNew) $('#mDone').textContent = '✓ שמירת התשלום';
+  $('#mDone').onclick = () => { if (isNew && !paySaved) ctl.mark(); tryClose(); };
+  $('#yRc').onclick = async () => { await ctl.flush(); downloadBlob('אישור תשלום ' + p.name + ' ' + pm.date + '.html', receiptDoc(S.P.get(p.id) || p, pm), 'text/html'); };
+  $('#yDel').onclick = async () => { await ctl.flush(); if (!pm.id) return; if (!await askCode('למחוק את התשלום?')) return payForm(pm); const cur = S.P.get(p.id) || p; if (await guard(() => savePatient({...cur, payments: (cur.payments || []).filter(x => x.id !== pm.id)}), 'נמחק')) render(); };
+}
+
+function archiveForm() {
+  const p = S.P.get(S.pid);
+  openModal(`<h3>העברה לארכיון · ${esc(p.name)}</h3><form id="fA" class="stack"><label>תאריך סיום הטיפול<input id="a_end" type="date" value="${esc(p.endDate || today())}"></label><label>סיכום הטיפול<textarea id="a_closing" style="min-height:170px">${esc(p.closing)}</textarea></label><p class="muted small">התיק נשאר שמור במלואו ואפשר להחזיר אותו בכל רגע.</p><div class="acts"><button class="pri" type="submit">העברה לארכיון</button><button type="button" id="mNo">ביטול</button></div></form>`);
+  $('#mNo').onclick = closeModal;
+  $('#fA').onsubmit = async e => { e.preventDefault(); if (await guard(() => savePatient({...p, archived: true, endDate: v('a_end'), closing: $('#a_closing').value}), 'הועבר לארכיון')) { closeModal(); render(); } };
+}
+
+/* ===================== PRINTING & EXPORT ===================== */
+function docHead() { const c = S.clinic || {}; return `<div class="hd"><div><b style="font-size:20px">${esc(c.name || '')}</b><br>${esc(c.title || '')}${c.lic ? ' · מס׳ רישיון ' + esc(c.lic) : ''}</div><div style="text-align:left">${esc(c.phone || '')}<br>${esc(c.address || '')}</div></div>`; }
+function printDoc(title, body, auto) { return `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:16px/1.7 Arial,sans-serif;max-width:780px;margin:30px auto;padding:0 24px;color:#111}h1{font-size:24px;margin:18px 0 4px}h2{font-size:18px;border-bottom:2px solid #0e5a56;padding-bottom:4px;margin-top:28px;color:#0e5a56}.hd{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid #0e5a56;padding-bottom:12px}.m{color:#555}.s{border-bottom:1px solid #ddd;padding:12px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:right}th{background:#f0f4f3}.pn{background:#f3f3f3;padding:8px;margin-top:6px}mark{background:#ffe58a}.note{margin-top:30px;font-size:13px;color:#555;border-top:1px solid #ccc;padding-top:8px}@media print{body{margin:0}}</style></head><body>${body}${auto ? '<script>addEventListener("load",()=>setTimeout(()=>print(),300))<\/script>' : ''}</body></html>`; }
+function printSession(s) {
+  const p = S.P.get(s.p); const num = numbering(p.id).get(s.id); const nl = t => fmt(t).replace(/\n/g, '<br>');
+  downloadBlob('סיכום פגישה ' + p.name + ' ' + s.date + '.html', printDoc('סיכום פגישה', docHead() + `<h1>סיכום פגישה${num ? ' מס׳ ' + num : ''}</h1><p class="m">${esc(p.name)}${p.tz ? ' · ת"ז ' + esc(p.tz) : ''} · ${fd(s.date, 1)} ${esc(s.time || '')} · ${esc(s.type || '')} · ${STATUS[s.status] || ''}</p><div>${nl(s.summary || '')}</div>`, 1), 'text/html');
+}
+function receiptDoc(p, pm) {
+  const c = S.clinic || {};
+  return printDoc('אישור תשלום', docHead() + `<h1>אישור תשלום</h1><p class="m">תאריך: ${fd(pm.date)}</p><table><tr><th>התקבל מ</th><td>${esc(p.payer || p.name)}${p.payer ? ' (עבור ' + esc(p.name) + ')' : ''}</td></tr><tr><th>סכום</th><td><b>${money(pm.amount)}</b></td></tr><tr><th>אמצעי תשלום</th><td>${esc(pm.method || '')}</td></tr><tr><th>עבור</th><td>${esc(pm.note || 'טיפול')}</td></tr></table><p style="margin-top:40px">חתימה: ____________________ ${esc(c.name || '')}</p><p class="note">מסמך זה מאשר קבלת תשלום בלבד, ואינו חשבונית מס או קבלה לפי חוק.</p>`, 1);
+}
+function exportHtml(p, withPersonal, withAnalysis, auto, o) {
+  o = o || {trans: false, sup: false};
+  const num = numbering(p.id), ss = sessionsOf(p.id).slice().reverse(), L = ledger(p.id), vs = supOf(p.id).slice().reverse(), ans = analysesOf(p.id).slice().reverse();
+  const nl = s => fmt(s).replace(/\n/g, '<br>');
+  return printDoc(p.name, docHead() + `<h1>${esc(p.name)}</h1><p class="m">ייצוא מתאריך ${new Date().toLocaleDateString('he-IL')}${withPersonal ? ' · כולל תרשומת אישית' : ''}${withAnalysis ? ' · כולל ניתוח מקצועי' : ''}</p>
+    <h2>פרטים</h2><table>${PFIELDS.filter(([k]) => k !== 'name' && p[k]).map(([k,l]) => `<tr><th>${l}</th><td>${k === 'fee' ? money(p[k]) : (['birth','start'].includes(k) ? fd(p[k]) : nl(p[k]))}</td></tr>`).join('')}</table>
+    <h2>פגישות (${ss.length})</h2>${ss.map(s => `<div class="s"><b>${fd(s.date, 1)} ${esc(s.time || '')}</b>${num.get(s.id) ? ' · פגישה ' + num.get(s.id) : ''} · ${esc(s.type || '')} · ${STATUS[s.status] || ''}<div>${nl(s.summary || '')}</div>${o.trans && (s.trans || '').trim() ? `<div class="pn"><b>תמלול:</b><br>${nl(s.trans)}</div>` : ''}${withPersonal && (s.personal || '').trim() ? `<div class="pn"><b>תרשומת אישית:</b><br>${nl(s.personal)}</div>` : ''}</div>`).join('')}
+    ${withAnalysis && ans.length ? `<h2>ניתוח מקצועי (${ans.length})</h2>${ans.map(a => `<div class="s"><b>${esc(a.label || '')}</b> · ${new Date(a.created).toLocaleDateString('he-IL')}<div>${nl(a.content || '')}</div></div>`).join('')}` : ''}
+    ${o.sup ? `<h2>הדרכה (${vs.length})</h2>${vs.map(x => `<div class="s"><b>${fd(x.date)}</b>${x.who ? ' · ' + esc(x.who) : ''}<div>${nl(x.content || '')}</div></div>`).join('') || '<p class="m">אין.</p>'}` : ''}
+    <h2>תשלומים</h2><p>חויב ${money(L.charged)} · שולם ${money(L.paid)} · יתרה ${money(L.bal)}</p>`, auto);
+}
+function exportForm() {
+  const p = S.P.get(S.pid);
+  openModal(`<h3>ייצוא הדף של ${esc(p.name)}</h3><div class="stack"><p>נשמר קובץ HTML שאפשר לפתוח בכל דפדפן ולהדפיס. הוא לא מוצפן — שמרו אותו במקום בטוח.</p>
+    <label class="chk"><input type="checkbox" id="e_pers"> לכלול גם את התרשומת האישית</label>
+    <label class="chk"><input type="checkbox" id="e_trans"> לכלול את התמלולים</label>
+    <label class="chk"><input type="checkbox" id="e_sup"> לכלול את רישומי ההדרכה</label>
+    <p class="muted small" style="margin:4px 0 0">אם מטופל/ת מבקש/ת לעיין ברשומה, השאירו את כל האפשרויות ריקות ועברו על הקובץ לפני מסירה.</p>
+    <label class="chk"><input type="checkbox" id="e_an"> לכלול גם את הניתוח המקצועי (AI)</label>
+    </div><div class="acts"><button class="pri" id="eGo">שמירת הקובץ</button><button id="ePr">🖨️ קובץ להדפסה</button><button id="mNo">ביטול</button></div>`);
+  $('#mNo').onclick = closeModal;
+  const go = auto => { downloadBlob('תיק ' + p.name.replace(/[\\/:*?"<>|]/g, '') + ' ' + today() + '.html', exportHtml(p, $('#e_pers').checked, $('#e_an').checked, auto, {trans: $('#e_trans').checked, sup: $('#e_sup').checked}), 'text/html'); toast(auto ? 'נשמר. פתחו את הקובץ להדפסה.' : 'הקובץ נשמר.'); closeModal(); };
+  $('#eGo').onclick = () => go(0); $('#ePr').onclick = () => go(1);
+}
+
+/* ===================== MULTI-PLATFORM IMPORT (WhatsApp, Word, Text, Excel/CSV, HTML) ===================== */
+const WA_RE = /^\[?(\d{1,2})[./-](\d{1,2})[./-](\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::\d{2})?(\s*[AaPp]\.?\s?[Mm]\.?)?\]?\s*(?:[-–]\s*)?(.*)$/;
+const WA_SKIP = /^(<[^>]*(media|מדיה|attached|omitted)[^>]*>|(image|video|audio|sticker|gif|document|contact card) omitted|\S+ הושמט(ה)?|this message was deleted|you deleted this message|ההודעה נמחקה|ההודעה הזו נמחקה|מחקת את ההודעה הזו|null)$/i;
+function parseWA(text) {
+  const raw = []; let swap = false;
+  for (const L of text.replace(/\r/g, '').split('\n')) {
+    const ln = L.replace(/[\u200e\u200f\u202a-\u202e\ufeff]/g, ''); const m = ln.match(WA_RE);
+    if (m) { raw.push({a:+m[1], b:+m[2], y:+m[3], h:+m[4], mi:+m[5], pm:m[6], rest:m[7]}); if (+m[2] > 12) swap = true; }
+    else if (raw.length && ln.trim()) raw[raw.length - 1].rest += '\n' + ln;
+  }
+  const out = [];
+  for (const r of raw) {
+    const i = r.rest.indexOf(': '); if (i < 1 || i > 60) continue;
+    const who = r.rest.slice(0, i).trim(), txt = r.rest.slice(i + 2).trim(); if (!txt || WA_SKIP.test(txt)) continue;
+    const d = swap ? r.b : r.a, mo = swap ? r.a : r.b, y = r.y < 100 ? 2000 + r.y : r.y; if (mo < 1 || mo > 12 || d < 1 || d > 31) continue;
+    let h = r.h; if (r.pm) { const P = /p/i.test(r.pm); if (P && h < 12) h += 12; if (!P && h === 12) h = 0; }
+    out.push({date: y + '-' + pad2(mo) + '-' + pad2(d), time: pad2(h) + ':' + pad2(r.mi), who, txt});
+  }
+  return out;
+}
+function groupWA(msgs) {
+  const cnt = {}; msgs.forEach(m => cnt[m.who] = (cnt[m.who] || 0) + 1);
+  const main = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+  const days = new Map();
+  for (const m of msgs) { if (!days.has(m.date)) days.set(m.date, {date: m.date, time: m.time, t: []}); days.get(m.date).t.push(m.who === main ? m.txt : m.who + ': ' + m.txt); }
+  return [...days.values()].sort((a, b) => a.date.localeCompare(b.date)).map(d => ({date: d.date, time: d.time, summary: d.t.join('\n\n')}));
+}
+function decodeText(u) { if (u[0] === 0xff && u[1] === 0xfe) return new TextDecoder('utf-16le').decode(u); if (u[0] === 0xfe && u[1] === 0xff) return new TextDecoder('utf-16be').decode(u); return new TextDecoder('utf-8').decode(u); }
+async function readWAFile(f) {
+  const ab = await f.arrayBuffer(), u = new Uint8Array(ab);
+  if (u[0] === 0x50 && u[1] === 0x4b) {
+    const Z = await loadJSZip(); const z = await Z.loadAsync(ab);
+    const ts = Object.values(z.files).filter(x => !x.dir && /\.txt$/i.test(x.name)); if (!ts.length) throw new Error('notxt');
+    const t = ts.find(x => /chat|צ.?אט|whatsapp/i.test(x.name)) || ts[0]; return decodeText(await t.async('uint8array'));
+  }
+  return decodeText(u);
+}
+const HMON = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const DM_RE = /^(\d{1,2})[./-](\d{1,2})[./-](\d{2}|\d{4})(?!\d)/, ISO_RE = /^(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/, HM_RE = new RegExp('^(\\d{1,2})\\s*(?:ב|ל)?[-\\s]?(' + HMON.join('|') + ')\\s*,?\\s*(\\d{4})');
+const ymd = (y, m, d) => (m < 1 || m > 12 || d < 1 || d > 31 || y < 1950 || y > 2100) ? null : y + '-' + pad2(m) + '-' + pad2(d);
+function dateAt(str, swap) {
+  const t = str.replace(/[\u200e\u200f\u202a-\u202e\ufeff]/g, '').trim();
+  const lead = t.match(/^(?:[#*\-–•\s]*)(?:(?:פגישה|מפגש|תאריך|טיפול|סיכום|מס['׳]?)\s*[:\-–]?\s*(?:\d{1,3}\s*[:\-–,)]\s+)?)?/);
+  const r = t.slice(lead ? lead[0].length : 0); let m;
+  if ((m = r.match(ISO_RE))) return {date: ymd(+m[1], +m[2], +m[3]), len: t.length - r.length + m[0].length};
+  if ((m = r.match(DM_RE))) { const a = +m[1], b = +m[2], y = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return {date: swap ? ymd(y, a, b) : ymd(y, b, a), len: t.length - r.length + m[0].length, b}; }
+  if ((m = r.match(HM_RE))) return {date: ymd(+m[3], HMON.indexOf(m[2]) + 1, +m[1]), len: t.length - r.length + m[0].length};
+  return null;
+}
+function splitByDates(text) {
+  const lines = text.replace(/\r/g, '').split('\n'); let swap = false;
+  for (const l of lines) { const m = dateAt(l, false); if (m && m.b > 12) swap = true; }
+  const blocks = []; let pre = [], cur = null;
+  for (const l of lines) {
+    const m = dateAt(l, swap);
+    if (m && m.date) {
+      cur = {date: m.date, t: []}; blocks.push(cur);
+      const rest = l.replace(/[\u200e\u200f]/g, '').trim().slice(m.len).replace(/^[\s:\-–,.)]+/, '');
+      const tm = rest.match(/^(\d{1,2}):(\d{2})\s*/);
+      if (tm) { cur.time = pad2(+tm[1]) + ':' + tm[2]; if (rest.slice(tm[0].length).trim()) cur.t.push(rest.slice(tm[0].length).trim()); }
+      else if (rest) cur.t.push(rest);
+    } else if (cur) cur.t.push(l); else pre.push(l);
+  }
+  const map = new Map();
+  for (const b of blocks) { const txt = b.t.join('\n').trim(); if (!map.has(b.date)) map.set(b.date, {date: b.date, time: b.time || '', parts: []}); if (txt) map.get(b.date).parts.push(txt); }
+  return {days: [...map.values()].sort((a, b) => a.date.localeCompare(b.date)).map(d => ({date: d.date, time: d.time, summary: d.parts.join('\n\n')})), pre: pre.join('\n').trim()};
+}
+let _pdfjs = null;
+async function loadPdfJs() {
+  if (_pdfjs) return _pdfjs;
+  const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+  await loadScript(base + 'pdf.min.js', 'sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==');
+  const lib = window.pdfjsLib || window['pdfjs-dist/build/pdf'];
+  if (!lib) throw new Error('pdfjs');
+  const w = await fetch(base + 'pdf.worker.min.js', {integrity: 'sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw=='});
+  if (!w.ok) throw new Error('pdfworker');
+  lib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([await w.text()], {type: 'text/javascript'}));
+  return (_pdfjs = lib);
+}
+async function readPdf(f) {
+  const lib = await loadPdfJs();
+  const pdf = await lib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise;
+  const out = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const tc = await (await pdf.getPage(i)).getTextContent(); const rows = [];
+    for (const it of tc.items) {
+      if (typeof it.str !== 'string' || !it.transform) continue;
+      const y = it.transform[5], x = it.transform[4];
+      let r = rows.find(r => Math.abs(r.y - y) < 3); if (!r) { r = {y, its: []}; rows.push(r); }
+      r.its.push({x, w: it.width || 0, s: it.str});
+    }
+    rows.sort((a, b) => b.y - a.y);
+    for (const r of rows) {
+      const heb = r.its.some(t => /[\u0590-\u05FF]/.test(t.s));
+      r.its.sort((a, b) => heb ? b.x - a.x : a.x - b.x);
+      let line = '';
+      r.its.forEach((t, k) => { if (k) { const prev = r.its[k - 1]; const gap = heb ? prev.x - (t.x + t.w) : t.x - (prev.x + prev.w); if (gap > 1 && !/\s$/.test(line) && !/^\s/.test(t.s)) line += ' '; } line += t.s; });
+      out.push(line.replace(/[ \t]+/g, ' ').trim());
+    }
+    out.push('');
+  }
+  try { await pdf.destroy(); } catch (e) {}
+  return out.join('\n');
+}
+async function readDocx(f) {
+  const Z = await loadJSZip(); const z = await Z.loadAsync(await f.arrayBuffer()); const x = z.file('word/document.xml'); if (!x) throw new Error('notdocx');
+  const doc = new DOMParser().parseFromString(await x.async('string'), 'application/xml'); const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'; const out = [];
+  for (const p of doc.getElementsByTagNameNS(W, 'p')) { let t = ''; for (const n of p.getElementsByTagNameNS(W, '*')) { if (n.localName === 't') t += n.textContent; else if (n.localName === 'tab') t += '\t'; else if (n.localName === 'br') t += '\n'; } out.push(t); }
+  return out.join('\n');
+}
+function readHtmlText(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script,style,noscript,svg').forEach(el => el.remove());
+  doc.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+  doc.querySelectorAll('p,div,li,tr,h1,h2,h3,h4,h5,h6,section,article').forEach(el => el.append('\n'));
+  return (doc.body ? doc.body.textContent : doc.documentElement.textContent || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  const sep = (text.split('\n')[0].match(/;/g) || []).length > (text.split('\n')[0].match(/,/g) || []).length ? ';' : (text.indexOf('\t') > -1 && text.split('\n')[0].indexOf(',') < 0 ? '\t' : ',');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === sep) { row.push(f); f = ''; } else if (c === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = ''; } else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim()));
+}
+async function readXlsx(f) {
+  const Z = await loadJSZip(); const z = await Z.loadAsync(await f.arrayBuffer()); const P = s => new DOMParser().parseFromString(s, 'application/xml');
+  const ss = []; const sx = z.file('xl/sharedStrings.xml'); if (sx) for (const si of P(await sx.async('string')).getElementsByTagName('si')) ss.push([...si.getElementsByTagName('t')].map(t => t.textContent).join(''));
+  const sheet = Object.keys(z.files).filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0]; if (!sheet) throw new Error('nosheet');
+  const rows = [];
+  for (const r of P(await z.file(sheet).async('string')).getElementsByTagName('row')) {
+    const row = [];
+    for (const c of r.getElementsByTagName('c')) {
+      const col = (c.getAttribute('r') || '').replace(/\d+/g, '').split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+      const t = c.getAttribute('t'), vEl = c.getElementsByTagName('v')[0];
+      const val = t === 's' ? ss[+(vEl && vEl.textContent)] : t === 'inlineStr' ? [...c.getElementsByTagName('t')].map(x => x.textContent).join('') : (vEl ? vEl.textContent : '');
+      row[col >= 0 ? col : row.length] = val ?? '';
+    }
+    rows.push([...row].map(x => x ?? ''));
+  }
+  return rows.filter(r => r.some(x => String(x).trim()));
+}
+function cellDate(v) {
+  const s = String(v || '').trim();
+  if (/^\d{5}(\.\d+)?$/.test(s)) { const n = +s; if (n > 20000 && n < 80000) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(n) * 864e5); return ymd(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); } }
+  const m = dateAt(s, false); return m && m.date && m.len >= s.length - 6 ? m.date : null;
+}
+function tableToDays(rows) {
+  if (!rows.length) return {days: [], pre: ''};
+  const W = Math.max(...rows.map(r => r.length)); let best = -1, bc = 0;
+  for (let c = 0; c < W; c++) { const k = rows.filter(r => cellDate(r[c])).length; if (k > bc) { bc = k; best = c; } }
+  if (best < 0 || bc < 1) return {days: [], pre: ''};
+  const head = cellDate(rows[0][best]) ? null : rows[0], body = head ? rows.slice(1) : rows, map = new Map();
+  for (const r of body) {
+    const d = cellDate(r[best]); if (!d) continue; const parts = [];
+    r.forEach((x, i) => { if (i === best) return; const v = String(x || '').trim(); if (!v) return; const h = head && String(head[i] || '').trim(); if (/^\d{1,2}:\d{2}$/.test(v) && !map.has(d + 't')) { map.set(d + 't', v); return; } parts.push(h ? h + ': ' + v : v); });
+    if (!map.has(d)) map.set(d, []); if (parts.length) map.get(d).push(parts.join('\n'));
+  }
+  return {days: [...map.keys()].filter(k => !k.endsWith('t')).sort().map(k => ({date: k, time: map.get(k + 't') || '', summary: map.get(k).join('\n\n')})), pre: ''};
+}
+const SRC = {
+  wa: {t:'וואטסאפ', i:'💬', d:'צ׳אט שיוצא מקבוצה של מטופל/ת', acc:'.txt,.zip,text/plain,application/zip', how:'בוחרים קובץ ייצוא צ׳אט (.txt או .zip). ההודעות של כל יום נכנסות כפגישה אחת.'},
+  doc: {t:'וורד או Google Docs', i:'📄', d:'מסמך עם סיכומים לפי תאריכים', acc:'.docx', how:'בוחרים קובץ וורד (docx). כל שורה שמתחילה בתאריך פותחת פגישה חדשה.'},
+  pdf: {t:'קובץ PDF', i:'📕', d:'מסמך PDF עם סיכומים לפי תאריכים', acc:'.pdf,application/pdf', how:'בוחרים קובץ PDF. כל שורה שמתחילה בתאריך פותחת פגישה חדשה. קובץ PDF סרוק (תמונה של דף) אין בו טקסט, ולכן אי אפשר לייבא אותו כך.'},
+  txt: {t:'קובץ טקסט או פתקים', i:'📝', d:'פתקים, Google Keep, Markdown', acc:'.txt,.md,text/plain', how:'בוחרים קובץ טקסט (.txt או .md). כל שורה שמתחילה בתאריך פותחת פגישה חדשה.'},
+  sheet: {t:'אקסל או טבלה', i:'📊', d:'טבלה עם עמודת תאריך', acc:'.xlsx,.csv,text/csv', how:'בוחרים קובץ אקסל (.xlsx) או CSV. עמודת התאריך מזוהה לבד.'},
+  html: {t:'דף אינטרנט (HTML)', i:'🌐', d:'קובץ שמור מדף אינטרנט או דוח', acc:'.html,.htm,text/html', how:'בוחרים קובץ HTML שמור מדף אינטרנט. המערכת מנקה את העיצוב ומפצלת לפי תאריכים או מייבאת כפגישה אחת.'}
+};
+function importMenu() {
+  const p = S.P.get(S.pid);
+  openModal(`<h3>ייבוא רשומות · ${esc(p.name)}</h3><p class="muted" style="margin-top:-6px">מאיפה מייבאים?</p><div class="pgrid">${Object.entries(SRC).map(([k,o]) => `<button class="card" data-src="${k}"><span class="av" style="font-size:22px">${o.i}</span><span class="cm"><span class="t">${o.t}</span><span class="s">${o.d}</span></span></button>`).join('')}</div><p class="pnote" style="margin-top:14px">הקבצים נקראים ומוצפנים בתוך המכשיר שלכם.</p><div class="acts"><button id="mNo">ביטול</button></div>`);
+  $('#mNo').onclick = closeModal;
+  $('#sheet').onclick = e => { const b = e.target.closest('[data-src]'); if (b) { $('#sheet').onclick = null; importForm(b.dataset.src); } };
+}
+function importForm(src) {
+  const o = SRC[src], p = S.P.get(S.pid); let days = [];
+  openModal(`<h3>${o.i} ייבוא מ${o.t} · ${esc(p.name)}</h3><div class="stack"><p class="pnote">${o.how}</p><input type="file" id="w_file" accept="${o.acc}"><div id="w_prev"></div></div><div class="acts"><button class="pri" id="wGo" disabled>ייבוא</button><button type="button" id="wBack">חזרה</button><button type="button" id="mNo">ביטול</button></div>`);
+  $('#mNo').onclick = closeModal; $('#wBack').onclick = importMenu;
+  const have = () => new Set(sessionsOf(p.id).filter(x => x.imp === src || (src === 'wa' && x.imp === true)).map(x => x.date));
+  const show = (all, pre) => {
+    const H = have(), fresh = all.filter(d => !H.has(d.date));
+    $('#w_prev').innerHTML = `<p><b>${all.length} ימים</b>, מ-${fd(all[0].date)} עד ${fd(all[all.length - 1].date)}.${all.length - fresh.length ? ' ' + (all.length - fresh.length) + ' ימים כבר יובאו קודם.' : ''}</p>` + fresh.slice(0, 3).map(d => `<div class="card" style="box-shadow:none"><div class="s">${fd(d.date, 1)}</div><div class="prev">${esc(d.summary)}</div></div>`).join('');
+    if (pre && fresh.length && fresh[0] === all[0]) fresh[0] = {...fresh[0], summary: pre + '\n\n' + fresh[0].summary};
+    days = fresh; $('#wGo').disabled = !fresh.length; $('#wGo').textContent = fresh.length ? 'ייבוא ' + fresh.length + ' פגישות' : 'אין מה לייבא';
+  };
+  $('#w_file').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return; const pv = $('#w_prev'); pv.innerHTML = '<p class="muted">קורא את הקובץ…</p>'; $('#wGo').disabled = true;
+    try {
+      if (src === 'wa') { const all = groupWA(parseWA(await readWAFile(f))); if (!all.length) return pv.innerHTML = '<div class="empty">לא נמצאו הודעות וואטסאפ בקובץ.</div>'; return show(all, ''); }
+      let r, rawTxt = '';
+      if (src === 'sheet') r = tableToDays(/\.xlsx$/i.test(f.name) ? await readXlsx(f) : parseCSV(await f.text()));
+      else if (src === 'doc') { rawTxt = await readDocx(f); r = splitByDates(rawTxt); }
+      else if (src === 'html') { rawTxt = readHtmlText(await f.text()); r = splitByDates(rawTxt); }
+      else if (src === 'pdf') { rawTxt = await readPdf(f); if (!rawTxt.trim()) return pv.innerHTML = '<div class="empty">לא נמצא טקסט בקובץ. כנראה שזה PDF סרוק (תמונה של דף). אפשר לפתוח אותו ב-Google Docs, שממיר אותו לטקסט, לשמור כקובץ וורד ולייבא משם.</div>'; r = splitByDates(rawTxt); }
+      else { rawTxt = await f.text(); r = splitByDates(rawTxt); }
+      if (!r.days.length) {
+        if (!rawTxt.trim()) return pv.innerHTML = '<div class="empty">לא נמצא טקסט לייבוא.</div>';
+        pv.innerHTML = `<p>לא נמצאו שורות שמתחילות בתאריך. אפשר לייבא את כל הטקסט כפגישה אחת:</p><label>תאריך<input type="date" id="w_one" value="${today()}"></label><div class="card" style="box-shadow:none;margin-top:10px"><div class="prev">${esc(rawTxt.slice(0, 400))}</div></div>`;
+        days = [{date: today(), time: '', summary: rawTxt.trim()}]; $('#w_one').onchange = ev => { days[0].date = ev.target.value; };
+        $('#wGo').disabled = false; $('#wGo').textContent = 'ייבוא כפגישה אחת'; return;
+      }
+      show(r.days, r.pre);
+    } catch (err) { pv.innerHTML = '<div class="empty">לא הצלחתי לקרוא את הקובץ. בדקו שזה הסוג הנכון.</div>'; }
+  };
+  $('#wGo').onclick = async () => {
+    const btn = $('#wGo'); btn.disabled = true; let n = 0; S.busy = (S.busy || 0) + 1;
+    try { for (const d of days) { btn.textContent = 'מייבא ' + (n + 1) + ' מתוך ' + days.length + '…'; await saveItem({id: uid8(), k:'s', p: p.id, created: Date.now(), date: d.date, time: d.time || '', type: '', status: 'done', summary: d.summary, personal: '', trans: '', fee: '', files: [], imp: src}); n++; } }
+    finally { S.busy--; }
+    closeModal(); S.ptab = 'sessions'; render(); toast('יובאו ' + n + ' פגישות בהצלחה.');
+  };
+}
+
+/* ===================== BACKUP & RESTORE (exact Claude clinic-records compatibility) ===================== */
+async function buildBackup() {
+  const [ps, is, vs] = await Promise.all([Store.listPatients(), Store.listItems(), Store.getMeta('vault')]);
+  const files = {};
+  for (const x of is) {
+    const it = S.I.get(x.id);
+    for (const f of (it && it.files) || []) {
+      if (f.aid) { const ct = await Store.getBlob(f.aid); if (ct) files[f.aid] = ct; }
+    }
+  }
+  return JSON.stringify({app:'clinic-records', v:1, created: new Date().toISOString(), vault: vs, patients: ps, items: is, files});
+}
+/* ===================== GOOGLE DRIVE BACKUP (drive.file: the app sees only files it created) ===================== */
+const DRIVE_FOLDER = 'גיבוי תיק טיפול';
+const driveOk = () => S.mode === 'cloud' && S.fb && S.fb.auth && S.fb.auth.currentUser;
+async function driveToken() {
+  if (S.dTok && S.dTok.exp > Date.now()) return S.dTok.t;
+  if (!driveOk()) throw new Error('גיבוי לדרייב זמין כשמחוברים עם חשבון Google.');
+  const pr = new window.firebase.auth.GoogleAuthProvider();
+  pr.addScope('https://www.googleapis.com/auth/drive.file');
+  pr.setCustomParameters({login_hint: S.userEmail || ''});
+  let res;
+  try { res = await S.fb.auth.currentUser.reauthenticateWithPopup(pr); }
+  catch (e) {
+    if (e && e.code === 'auth/user-mismatch') throw new Error('יש לבחור בחלון של גוגל את אותו חשבון שמחובר למערכת (' + S.userEmail + ').');
+    if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) throw new Error('חלון האישור של גוגל נסגר. נסו שוב.');
+    if (e && e.code === 'auth/popup-blocked') throw new Error('הדפדפן חסם את חלון האישור של גוגל. אפשרו חלונות קופצים ונסו שוב.');
+    throw e;
+  }
+  const t = res && res.credential && res.credential.accessToken;
+  if (!t) throw new Error('גוגל לא אישרה גישה לדרייב. נסו שוב וסמנו את האישור לדרייב.');
+  S.dTok = {t, exp: Date.now() + 50 * 60000};
+  return t;
+}
+async function driveFetch(url, opts = {}) {
+  const t = await driveToken();
+  const r = await fetch(url, {...opts, headers: {...(opts.headers || {}), Authorization: 'Bearer ' + t}});
+  if (r.status === 401) { S.dTok = null; throw new Error('פג תוקף האישור לדרייב. נסו שוב.'); }
+  if (!r.ok) {
+    let m = ''; try { const j = await r.json(); m = (j.error && j.error.message) || ''; } catch (e) {}
+    if (r.status === 403 && /not been used|disabled/i.test(m)) throw new Error('הגישה לדרייב עוד לא הופעלה בפרויקט. יש לפנות למנהל המערכת.');
+    throw new Error('שגיאת דרייב (' + r.status + ')' + (m ? ': ' + m : ''));
+  }
+  return r;
+}
+async function driveFolder(create) {
+  const cached = ls('tt_drive_folder_' + S.uid);
+  const q = encodeURIComponent("name='" + DRIVE_FOLDER + "' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  const j = await (await driveFetch('https://www.googleapis.com/drive/v3/files?spaces=drive&fields=files(id)&q=' + q)).json();
+  let id = j.files && j.files[0] && j.files[0].id;
+  if (!id && cached && !create) return null;
+  if (!id && create) {
+    const r = await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name: DRIVE_FOLDER, mimeType:'application/vnd.google-apps.folder'})});
+    id = (await r.json()).id;
+  }
+  if (id) ls('tt_drive_folder_' + S.uid, id);
+  return id || null;
+}
+async function driveUpload(name, json) {
+  const folder = await driveFolder(true);
+  const bd = 'tt' + uid8();
+  const meta = JSON.stringify({name, parents: [folder], mimeType: 'application/json'});
+  const body = new Blob(['--' + bd + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + meta + '\r\n--' + bd + '\r\nContent-Type: application/json\r\n\r\n', json, '\r\n--' + bd + '--'], {type: 'multipart/related; boundary=' + bd});
+  const r = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name', {method:'POST', headers:{'Content-Type':'multipart/related; boundary=' + bd}, body});
+  return r.json();
+}
+async function driveList() {
+  const folder = await driveFolder(false);
+  if (!folder) return [];
+  const q = encodeURIComponent("'" + folder + "' in parents and trashed=false");
+  const j = await (await driveFetch('https://www.googleapis.com/drive/v3/files?spaces=drive&orderBy=createdTime desc&pageSize=20&fields=files(id,name,createdTime,size)&q=' + q)).json();
+  return j.files || [];
+}
+async function driveDownload(id) { return (await driveFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media')).text(); }
+async function doDriveBackup() {
+  toast('מכין גיבוי מוצפן ושומר בדרייב…', 30000);
+  try {
+    const json = await buildBackup();
+    const d = new Date();
+    await driveUpload('גיבוי תיק טיפול ' + today() + ' ' + pad2(d.getHours()) + '-' + pad2(d.getMinutes()) + '-' + pad2(d.getSeconds()) + '.json', json);
+    ls('cr_lastbackup', String(Date.now())); toast('הגיבוי נשמר בדרייב, בתיקייה "' + DRIVE_FOLDER + '".', 5000); render();
+  } catch (e) { toast((e && e.message) || 'הגיבוי לדרייב נכשל.', 7000); }
+}
+async function doBackup() {
+  toast('מכין גיבוי מוצפן…', 15000);
+  try {
+    const json = await buildBackup();
+    downloadBlob('גיבוי תיק טיפול ' + today() + '.json', json, 'application/json');
+    ls('cr_lastbackup', String(Date.now())); toast('הגיבוי נשמר בהצלחה.'); render();
+  } catch (e) { toast('הגיבוי נכשל.'); }
+}
+async function importBackupObject(B, code, isFromWizard) {
+  if (!B || B.app !== 'clinic-records') throw new Error('זה לא קובץ גיבוי תקין של תיק טיפול.');
+  let raw; try { raw = await rawFromVault(B.vault, code); } catch (x) { throw new Error('הקוד לא מתאים לגיבוי הזה.'); }
+  const bk = await importDek(raw); raw.fill(0);
+  let n = 0, skip = 0;
+  for (const d of B.patients || []) {
+    const cur = S.P.get(d.id); if (cur && cur._u >= (d.u || 0) && !isFromWizard) { skip++; continue; }
+    const o = await decObj(bk, d); o.id = d.id; await savePatient(o); n++;
+  }
+  for (const d of B.items || []) {
+    const cur = S.I.get(d.id); if (cur && cur._u >= (d.u || 0) && !isFromWizard) { skip++; continue; }
+    const o = await decObj(bk, d); o.id = d.id; o.p = d.p; o.k = d.k;
+    const nf = [];
+    for (const fl of o.files || []) {
+      const aid = fl.aid || (fl.parts && fl.parts[0] && fl.parts[0].aid);
+      const iv = fl.iv || (fl.parts && fl.parts[0] && fl.parts[0].iv);
+      if (!aid || !B.files || !B.files[aid]) continue;
+      try {
+        const plainBytes = await decBytes(bk, {iv, ct: B.files[aid]});
+        const re = await encBytes(S.key, plainBytes);
+        const newId = 'bl_' + uid8(); await Store.putBlob(newId, re.ct);
+        nf.push({aid: newId, iv: re.iv, name: fl.name, mime: fl.mime || '', size: fl.size || plainBytes.length});
+      } catch (e) {}
+    }
+    o.files = nf; await saveItem(o); n++;
+  }
+  return {n, skip};
+}
+function restoreForm() {
+  const cloud = S.mode === 'cloud';
+  openModal(`<h3>שחזור מגיבוי</h3><form id="fR" class="stack">
+    <p class="pnote">השחזור מוסיף לתיקים את מה שבגיבוי. רשומות שכבר מעודכנות לא יידרסו. צריך את הקוד האישי שהיה בזמן הגיבוי.</p>
+    ${cloud ? `<div><b>מהדרייב</b><div class="row" style="margin-top:6px"><button type="button" id="rDrive">${ic('cloud')} הצגת הגיבויים בדרייב</button></div><select id="r_dsel" class="hidden" style="margin-top:8px"></select></div>` : ''}
+    <div><b>${cloud ? 'או מקובץ במכשיר' : 'מקובץ במכשיר'}</b><input type="file" id="r_file" accept=".json,application/json" style="margin-top:6px"><p class="muted small" style="margin:4px 0 0">מתאים גם לקובצי גיבוי מהגרסה הקודמת בקלוד.</p></div>
+    <label>הקוד שהיה בזמן הגיבוי<input id="r_code" type="password" inputmode="numeric" required></label>
+    <div class="acts"><button class="pri" type="submit" id="rGo">שחזור</button><button type="button" id="mNo">ביטול</button></div></form>`);
+  $('#mNo').onclick = closeModal;
+  if ($('#rDrive')) $('#rDrive').onclick = async () => {
+    const b = $('#rDrive'); b.disabled = true; b.textContent = 'טוען מהדרייב…';
+    try {
+      const fl = await driveList();
+      const sel = $('#r_dsel');
+      if (!fl.length) { toast('לא נמצאו גיבויים בתיקייה "' + DRIVE_FOLDER + '" בדרייב.', 5000); b.disabled = false; b.textContent = 'הצגת הגיבויים בדרייב'; return; }
+      sel.innerHTML = fl.map(f => `<option value="${esc(f.id)}">${esc(f.name)}${f.size ? ' · ' + kb(+f.size) : ''}</option>`).join('');
+      sel.classList.remove('hidden'); b.textContent = 'נמצאו ' + fl.length + ' גיבויים (החדש ביותר ראשון)';
+    } catch (e) { b.disabled = false; b.textContent = 'הצגת הגיבויים בדרייב'; toast(e.message || 'הטעינה מהדרייב נכשלה.', 6000); }
+  };
+  $('#fR').onsubmit = async e => {
+    e.preventDefault();
+    const f = $('#r_file').files[0]; const sel = $('#r_dsel'); const did = !f && sel && !sel.classList.contains('hidden') ? sel.value : '';
+    if (!f && !did) return toast(cloud ? 'בחרו גיבוי מהדרייב או קובץ מהמכשיר.' : 'בחרו קובץ גיבוי.');
+    const btn = $('#rGo'); btn.disabled = true; btn.textContent = 'משחזר…';
+    try {
+      const txt = f ? await f.text() : await driveDownload(did);
+      const res = await importBackupObject(JSON.parse(txt), $('#r_code').value, false);
+      closeModal(); toast('שוחזרו ' + res.n + ' רשומות' + (res.skip ? ' (' + res.skip + ' כבר היו מעודכנות)' : '') + '.', 5000); render();
+    } catch (err) { btn.disabled = false; btn.textContent = 'שחזור'; toast(err.message || 'השחזור נכשל.', 5000); }
+  };
+}
+
+/* ===================== SETTINGS & HELP ===================== */
+async function settingsModal(tab = 'general') {
+  const hasBio = await bioEnabled(), bioOk = await bioAvailable();
+  const hasGem = !!getGeminiKey();
+  const fbCfg = getFbConfig();
+  openModal(`<h3>הגדרות וחיבורים</h3>
+  <div class="tabs" style="margin:0 0 14px">
+    <button type="button" class="${tab === 'general' ? 'on' : ''}" id="stTabGen">כללי וגיבוי</button>
+    <button type="button" class="${tab === 'sync' ? 'on' : ''}" id="stTabSync">חיבורים וסנכרון</button>
+  </div>
+  <div class="stack ${tab === 'general' ? '' : 'hidden'}" id="stPaneGen">
+    <div class="pnote ${S.mode === 'cloud' ? 'good' : ''}"><b>סטטוס:</b> ${S.mode === 'cloud' ? '☁️ מחובר לענן (' + esc(S.userEmail) + ')' : '💾 מצב מקומי במכשיר זה'}${hasGem ? ' · ✓ תמלול וניתוח פעילים' : ''}</div>
+    <div><b>גיבוי ושחזור</b><p class="muted small" style="margin:4px 0 8px">${S.mode === 'cloud' ? 'הגיבוי נשמר מוצפן בדרייב שלך, בתיקייה "גיבוי תיק טיפול". אם המכשיר יאבד, אפשר לשחזר ממנו בכל מכשיר עם הקוד האישי שהיה בזמן הגיבוי.' : 'קובץ גיבוי מוצפן נשמר בתיקיית ההורדות של המכשיר. גיבוי לדרייב זמין כשמחוברים עם Google.'}</p><div class="row">${S.mode === 'cloud' ? `<button class="pri" data-a="backupDrive">${ic('cloud')} גיבוי לדרייב</button><button data-a="backup">${ic('dl')} הורדה למכשיר</button>` : `<button class="pri" data-a="backup">${ic('dl')} שמירת גיבוי</button>`}<button data-a="restore">${ic('up')} שחזור מגיבוי</button></div></div>
+    ${S.isAdmin ? `<div><b>👥 ניהול משתמשים</b><p class="muted small" style="margin:4px 0 8px">רק את רואה את החלק הזה. כאן מאשרים מטפלים חדשים או חוסמים. גם כמנהלת, אין לך גישה לרשומות שלהם.</p><div id="st_users" class="stack"></div><div class="row" style="margin-top:8px"><button type="button" id="st_usersRef">רענון הרשימה</button><button type="button" id="st_rules">העתקת כללי האבטחה ל-Firebase</button></div></div>` : ''}
+    <div><b>יכולות AI (תמלול וניתוח מקצועי)</b><label class="chk" style="margin:6px 0 0"><input id="st_aiOn" type="checkbox"${isAiEnabled() ? ' checked' : ''}><span>אפשר תמלול הקלטות וניתוח מקצועי עם Gemini (עם אישור פרטיות לפני כל שליחה)</span></label></div>
+    <div><b>טביעת אצבע במכשיר הזה</b><p class="muted small" style="margin:4px 0 8px">${bioOk ? (hasBio ? 'כניסה בטביעת אצבע מאובטחת (PRF) פעילה במכשיר הזה.' : 'אפשר להפעיל פתיחה בטביעת אצבע מאובטחת (WebAuthn PRF). המפתח נגזר ישירות מטביעת האצבע ואינו נשמר בדפדפן.') : 'טביעת אצבע מאובטחת (PRF) אינה זמינה במכשיר או בדפדפן הזה — יש להשתמש בקוד האישי.'}</p>
+      ${bioOk ? (hasBio ? `<button type="button" class="danger" id="st_bioOff">ביטול טביעת אצבע</button>` : `<button type="button" class="pri" id="st_bioOn">${ic('fp')} הפעלת טביעת אצבע</button>`) : ''}</div>
+    <label>נעילה אוטומטית אחרי<select id="st_lock">${opt([['5','5 דקות'],['10','10 דקות'],['15','15 דקות'],['30','30 דקות']], String(lockMin()))}</select></label>
+    <form id="fCl" class="stack"><b>פרטי הקליניקה (למסמכים מודפסים ולייבוא)</b><div class="grid2"><label>שם<input id="cl_name" value="${esc((S.clinic || {}).name)}"></label><label>תואר / מקצוע<input id="cl_title" value="${esc((S.clinic || {}).title)}" placeholder="מטפל/ת רגשי/ת"></label><label>מס׳ רישיון<input id="cl_lic" value="${esc((S.clinic || {}).lic)}"></label><label>טלפון<input id="cl_phone" value="${esc((S.clinic || {}).phone)}"></label></div><label>כתובת<input id="cl_address" value="${esc((S.clinic || {}).address)}"></label><span class="astat"></span></form>
+    <form id="fC" class="stack" autocomplete="off"><b>החלפת קוד אישי</b><label>הקוד הנוכחי<input id="k0" type="password" inputmode="numeric"></label><label>קוד חדש (לפחות 6 תווים)<input id="k1" type="password" inputmode="numeric"></label><label>שוב את הקוד החדש<input id="k2" type="password" inputmode="numeric"></label><button type="submit">החלפת הקוד</button></form>
+  </div>
+  <div class="stack ${tab === 'sync' ? '' : 'hidden'}" id="stPaneSync">
+    <div class="pnote ${S.mode === 'cloud' ? 'good' : ''}"><b>סנכרון לענן של גוגל:</b> ${S.mode === 'cloud' ? 'פעיל ומסונכרן תחת ' + esc(S.userEmail) : 'לא מחובר כרגע'}${fbCfg ? ' (הגדרות ענן שמורות)' : ''}.</div>
+    <p class="muted small" style="margin:0">מפתח התמלול והניתוח נשמר <b>אך ורק מוצפן</b> במפתח האישי שלך (לא ב-localStorage בטקסט גלוי), ומפוענח לזיכרון רק אחרי כניסה עם הקוד.</p>
+    <form id="fGem" class="stack" autocomplete="off"><b>מפתח תמלול וניתוח מקצועי (Gemini API)</b>
+      <label>מפתח מ-<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a><input id="st_gem" type="password" autocomplete="off" dir="ltr" value="${esc(getGeminiKey())}" placeholder="הדביקו כאן לעדכון המפתח"></label>
+      <div class="row"><button type="submit" class="pri">שמירה ובדיקת חיבור</button><button type="button" id="st_gemToggle">הצג/הסתר</button><span id="gemSt" class="muted small" style="unicode-bidi:plaintext"></span></div>
+    </form>
+    ${S.mode === 'cloud' ? `<div style="border-top:1px solid var(--line);padding-top:12px"><b>חשבון Google</b><p class="muted small" style="margin:4px 0 8px">מחובר כ-${esc(S.userEmail)}. יציאה מהחשבון נועלת את התיקים במכשיר הזה. הרשומות נשארות שמורות בענן.</p><button type="button" class="danger" id="st_signOut">יציאה מחשבון Google</button></div>` : ''}
+    <div style="border-top:1px solid var(--line);padding-top:12px"><b>חיבור ענן מתקדם</b><p class="muted small" style="margin:4px 0 8px">פתיחת אשף החיבורים נדרשת רק אם רוצים להחליף פרויקט ענן או לחבר מחשב מקומי.</p><button type="button" id="st_wiz">פתיחת אשף חיבורים</button></div>
+  </div>
+  <div class="acts"><button class="pri" id="mNo">סגירה</button></div>`);
+  $('#stTabGen').onclick = () => settingsModal('general');
+  $('#stTabSync').onclick = () => settingsModal('sync');
+  if ($('#st_signOut')) $('#st_signOut').onclick = async () => { closeModal(); S.key = null; S.geminiKey = ''; try { await S.fb.auth.signOut(); } catch (e) {} ls('tt_use_local', null); location.reload(); };
+  $('#st_wiz').onclick = () => { closeModal(); $('#app').classList.add('hidden'); $('#lock').classList.remove('hidden'); showWizard(1); };
+  if ($('#st_bioOff')) $('#st_bioOff').onclick = async () => { await bioDisable(); toast('טביעת אצבע בוטלה.'); settingsModal('general'); };
+  if ($('#st_bioOn')) $('#st_bioOn').onclick = () => {
+    openModal(`<h3>הפעלת טביעת אצבע במכשיר זה</h3>
+      <p class="muted small" style="margin:0 0 12px">הכניסו פעם אחת את הקוד האישי כדי לנעול את המפתח מאחורי טביעת האצבע של המכשיר.</p>
+      <form id="fBioOn" class="stack" autocomplete="off">
+        <input id="bioPin" type="password" inputmode="numeric" placeholder="••••••" required autofocus>
+        <div class="err" id="bioErr" style="unicode-bidi:plaintext"></div>
+        <div class="acts">
+          <button type="button" id="bioCancel">ביטול</button>
+          <button type="submit" class="pri">${ic('fp')} הפעלה</button>
+        </div>
+      </form>`);
+    $('#bioCancel').onclick = () => settingsModal('general');
+    $('#fBioOn').onsubmit = async ev => {
+      ev.preventDefault();
+      $('#bioErr').textContent = 'מפעיל…';
+      try {
+        const raw = await rawFromVault(S.vault, $('#bioPin').value);
+        await bioEnable(raw); raw.fill(0);
+        ls('tt_bio_skip_' + S.uid, null);
+        toast('כניסה בטביעת אצבע הופעלה!');
+        settingsModal('general');
+      } catch (err) {
+        $('#bioErr').textContent = err.message || 'הקוד לא נכון או שטביעת האצבע לא אושרה.';
+      }
+    };
+  };
+  $('#st_gemToggle').onclick = () => { const el = $('#st_gem'); el.type = el.type === 'password' ? 'text' : 'password'; };
+  $('#fGem').onsubmit = async e => {
+    e.preventDefault(); const k = v('st_gem'); const st = $('#gemSt');
+    if (!k) { await saveGeminiKeySynced(''); st.textContent = 'המפתח הוסר.'; return; }
+    st.textContent = 'בודק…';
+    try { await testGeminiKey(k); await saveGeminiKeySynced(k); st.textContent = '✓ המפתח עובד, נשמר ומסונכרן מוצפן לענן'; }
+    catch (err) { st.textContent = '✗ ' + err.message; }
+  };
+  if (S.isAdmin && $('#st_users')) { renderAccessAdmin(); $('#st_usersRef').onclick = renderAccessAdmin; $('#st_rules').onclick = async () => { try { await navigator.clipboard.writeText(accessRules(S.userEmail)); toast('הכללים הועתקו. הדביקו אותם ב-Firebase, בלשונית Rules של Firestore, ולחצו Publish.', 6000); } catch (e) { toast('ההעתקה נכשלה.', 4000); } }; }
+  $('#st_aiOn').onchange = e => { ls('tt_ai_enabled', e.target.checked ? '1' : '0'); toast(e.target.checked ? 'יכולות AI הופעלו.' : 'כל יכולות ה-AI כובו.'); render(); };
+  $('#st_lock').onchange = e => { ls('cr_lockmin', e.target.value); toast('נשמר'); };
+  const clCtl = autoSave($('#fCl'), async () => { const c = {name: v('cl_name'), title: v('cl_title'), lic: v('cl_lic'), phone: v('cl_phone'), address: v('cl_address')}; await Store.setMeta('profile', {...await encObj(S.key, c), u: Date.now()}); S.clinic = c; });
+  S.onClose = clCtl.flush; $('#mNo').onclick = tryClose;
+  $('#fC').onsubmit = async e => {
+    e.preventDefault(); const a = $('#k1').value;
+    if (a.length < 6) return toast('הקוד החדש קצר מדי.');
+    if (a !== $('#k2').value) return toast('שני הקודים החדשים לא זהים.');
+    let raw; try { raw = await rawFromVault(S.vault, $('#k0').value); } catch (x) { return toast('הקוד הנוכחי לא נכון.'); }
+    const nv = await makeVault(raw, a); raw.fill(0);
+    if (await guard(() => Store.setMeta('vault', nv), 'הקוד הוחלף בהצלחה.')) { S.vault = nv; closeModal(); }
+  };
+}
+
+const HELP = [
+  ['🔐','קוד אישי, הצפנה וטביעת אצבע','<p>כל התיקים והתמלולים מוצפנים בקוד האישי שלכם. אף אחד — אפילו לא גוגל — לא רואה טקסט גלוי. אחרי ההתחברות אפשר להפעיל כניסה מהירה בטביעת אצבע בהגדרות.</p>'],
+  ['🎙️','ייבוא הקלטה ותמלול','<p>מקליטים באפליקציית "מקליט קול" בטלפון (לא נעצר בשתיקות או בשיחות), פותחים את הפגישה, מסמנים הסכמה, ולוחצים <b>ייבוא הקלטה ותמלול</b>. פורמטים נתמכים: M4A, MP3, OGG, AAC, FLAC, WebM ו-WAV.</p>'],
+  ['🧠','ניתוח מקצועי מסונכרן עם העבר','<p>תחת הלשונית הנפרדת <b>ניתוח מקצועי</b> בכרטיס המטופל/ת אפשר לנתח פגישה אחת בהקשר של 5/10/כל הפגישות הקודמות, או להפיק ניתוח רוחבי של כל התהליך. שם המטופל/ת והפרטים המזהים מוסרים אוטומטית לפני השליחה.</p>'],
+  ['📥','ייבוא מכל פלטפורמה','<p>בכרטיס המטופל/ת ← <b>ייבוא</b>: וואטסאפ (.txt/.zip), Word (.docx), טקסט/פתקים (.txt/.md), אקסל/טבלה (.xlsx/.csv) ודף אינטרנט (.html).</p>'],
+  ['☁️','גיבוי ושחזור','<p>בהגדרות ← <b>גיבוי לדרייב</b> נשמר גיבוי מוצפן בדרייב שלכם, בתיקייה "גיבוי תיק טיפול". יומיים אחרי הגיבוי האחרון מופיע במסך הראשי פס תזכורת עם כפתור גיבוי בלחיצה אחת. אם מכשיר אבד, נכנסים מכל מכשיר ובוחרים בהגדרות ← <b>שחזור מגיבוי</b>, עם הקוד האישי שהיה בזמן הגיבוי. אפשר לשחזר שם גם קובץ מהמכשיר, כולל גיבויים מהגרסה הקודמת בקלוד.</p>']
+];
+function helpModal() {
+  openModal(`<h3>מדריך הפעלה מהיר</h3><div class="help">${HELP.map(([i,t,b],k) => `<details${k ? '' : ' open'}><summary><span class="ic">${i}</span>${t}</summary><div class="bd">${b}</div></details>`).join('')}</div><div class="acts"><button class="pri" id="mNo">סגירה</button></div>`);
+  $('#sheet').classList.add('wide'); $('#mNo').onclick = closeModal;
+}
+
+/* ===================== EVENTS ===================== */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b || !S.key) return;
+  const a = b.dataset.a, id = b.dataset.id;
+  if (a === 'tab') { S.tab = id; renderHome(); }
+  else if (a === 'open') { S.view = 'patient'; S.pid = id; S.ptab = 'sessions'; render(); scrollTo(0, 0); }
+  else if (a === 'home') { S.view = 'home'; render(); scrollTo(0, 0); }
+  else if (a === 'ptab') { S.ptab = id; document.querySelectorAll('[data-a=ptab]').forEach(x => x.setAttribute('aria-selected', x.dataset.id === id)); ptab(); }
+  else if (a === 'tabDet') { S.view = 'patient'; S.pid = id; S.ptab = 'det'; render(); }
+  else if (a === 'tabAn') { S.view = 'patient'; S.pid = id; S.ptab = 'analysis'; render(); }
+  else if (a === 'newS') { const p = S.P.get(S.pid); sessionForm({p: p.id, date: today(), time: nowTime(), status: 'done'}); }
+  else if (a === 'editS') { const s = S.I.get(id); if (s) { if (S.view === 'home') { S.view = 'patient'; S.pid = s.p; render(); } sessionForm(s); } }
+  else if (a === 'newV') supForm({p: S.pid});
+  else if (a === 'editV') { const x = S.I.get(id); if (x) { if (S.view === 'home') { S.view = 'patient'; S.pid = x.p; S.ptab = 'sup'; render(); } supForm(x); } }
+  else if (a === 'newPay') payForm();
+  else if (a === 'editPay') { const p = [...S.P.values()].find(x => (x.payments || []).some(y => y.id === id)); if (p) { S.view = 'patient'; S.pid = p.id; S.ptab = 'pay'; render(); payForm(p.payments.find(x => x.id === id)); } }
+  else if (a === 'editP') patientForm(S.P.get(S.pid));
+  else if (a === 'archive') archiveForm();
+  else if (a === 'unarchive') { if (await ask('להחזיר את ' + S.P.get(S.pid).name + ' לטיפול פעיל?', 'החזרה')) { const p = S.P.get(S.pid); if (await guard(() => savePatient({...p, archived: false}), 'הוחזר לפעילות')) render(); } }
+  else if (a === 'export') exportForm();
+  else if (a === 'import') importMenu();
+  else if (a === 'openF') { const s = S.I.get(id); openBlobFile(s && s.files[+b.dataset.i]); }
+  else if (a === 'backup') { closeModal(); doBackup(); }
+  else if (a === 'backupDrive') { closeModal(); doDriveBackup(); }
+  else if (a === 'restore') restoreForm();
+  else if (a === 'openSettings') settingsModal();
+});
+$('#fab').onclick = () => { if (S.key) patientForm(); };
+$('#bLock').onclick = () => lock();
+$('#bSettings').onclick = () => { if (S.key) settingsModal(); };
+$('#bHelp').onclick = helpModal;
+
+boot();
+}
+</script>
+</body>
+</html>
