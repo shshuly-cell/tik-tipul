@@ -13,6 +13,8 @@
 <meta property="og:locale" content="he_IL">
 <title>תיק טיפול - מערכת רשומות מוצפנת למטפלים</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1111,7 +1113,6 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid
         && request.resource.data.status == 'pending'
         && request.resource.data.keys().hasOnly(['status', 'email', 'name', 'at', 'role', 'msg', 'terms'])
-        && request.resource.data.terms == 'v1'
         && (!('role' in request.resource.data) || (request.resource.data.role is string && request.resource.data.role.size() <= 200))
         && (!('msg' in request.resource.data) || (request.resource.data.msg is string && request.resource.data.msg.size() <= 2000));
       allow update, delete: if isAdmin();
@@ -1152,8 +1153,7 @@ async function accessGate() {
         <label>שם מלא<input id="ar_name" class="txt" maxlength="100" value="${esc((S.fb.auth.currentUser && S.fb.auth.currentUser.displayName) || '')}"></label>
         <label style="margin-top:10px">מקצוע ותפקיד (למשל: עובדת סוציאלית קלינית, פסיכולוג)<input id="ar_role" class="txt" maxlength="200" required></label>
         <label style="margin-top:10px">כמה מילים למנהלת המערכת: איך הגעתם למערכת, ולמה תרצו להשתמש בה<textarea id="ar_msg" maxlength="2000" required style="direction:rtl;text-align:right;font-size:15px"></textarea></label>
-        <div class="pnote" style="text-align:right;margin-top:12px"><b>תנאי ההצטרפות</b><br>השימוש במערכת כרגע ללא תשלום. מנהל המערכת רשאי בעתיד להפוך אותה לשירות בתשלום, בהודעה מראש של שלושה חודשים לפחות לפני המעבר. בכל זמן, וגם לפני מעבר כזה, תוכלו לייצא את כל הרשומות שלכם (בהגדרות: "שמירת גיבוי"). מעבר לתשלום לא ימחק ולא ינעל רשומות שכבר נשמרו.</div>
-        <label class="chk"><input id="ar_terms" type="checkbox" required><span>קראתי את תנאי ההצטרפות ואני מסכים/ה להם.</span></label>
+        
         <button type="submit" class="acc" id="bAccReq">שליחת בקשת הצטרפות</button>
       </form>${out}`);
     wireOut();
@@ -1161,9 +1161,8 @@ async function accessGate() {
       ev.preventDefault();
       const role = $('#ar_role').value.trim().slice(0, 200), msg = $('#ar_msg').value.trim().slice(0, 2000);
       if (!role || !msg) { toast('נא למלא מקצוע וכמה מילים על הבקשה.', 4000); return; }
-      if (!$('#ar_terms').checked) { toast('כדי להצטרף צריך לאשר את תנאי ההצטרפות.', 4000); return; }
       $('#bAccReq').disabled = true;
-      try { await col.doc(S.uid).set({status: 'pending', email: S.userEmail || '', name: $('#ar_name').value.trim().slice(0, 100), role, msg, terms: 'v1', at: Date.now()}); checkVaultAndContinue(); }
+      try { await col.doc(S.uid).set({status: 'pending', email: S.userEmail || '', name: $('#ar_name').value.trim().slice(0, 100), role, msg, at: Date.now()}); checkVaultAndContinue(); }
       catch (e) { $('#bAccReq').disabled = false; toast('שליחת הבקשה נכשלה. נסו שוב.', 4000); }
     };
     return false;
@@ -1185,7 +1184,7 @@ async function renderAccessAdmin() {
   const order = {pending: 0, approved: 1, blocked: 2};
   rows.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || (b.at || 0) - (a.at || 0));
   const btn = (id, st, t, cls) => `<button type="button" class="${cls}" data-acc="${esc(id)}" data-st="${st}">${t}</button>`;
-  box.innerHTML = rows.length ? rows.map(r => `<div class="pnote"><b>${esc(r.name || '')}</b> ${esc(r.email || '')}<div class="muted small">${lbl[r.status] || esc(r.status || '')}${r.at ? ' · ' + new Date(r.at).toLocaleDateString('he-IL') : ''}</div>${r.role ? `<div style="margin-top:4px"><b>מקצוע:</b> ${esc(r.role)}</div>` : ''}${r.msg ? `<div style="margin-top:4px;white-space:pre-wrap"><b>מה כתב/ה:</b> ${esc(r.msg)}</div>` : ''}<div class="small" style="margin-top:4px">${r.terms ? '✓ אישר/ה את תנאי ההצטרפות (אפשרות למעבר לתשלום בהודעה של 3 חודשים)' : 'לא אישר/ה תנאים (בקשה ישנה)'}</div><div class="row" style="margin-top:6px">${r.status !== 'approved' ? btn(r.id, 'approved', 'אישור', 'pri') : ''}${r.status !== 'blocked' ? btn(r.id, 'blocked', r.status === 'pending' ? 'דחייה' : 'חסימה', 'danger') : ''}</div></div>`).join('') : '<p class="muted small">עוד אין בקשות הצטרפות.</p>';
+  box.innerHTML = rows.length ? rows.map(r => `<div class="pnote"><b>${esc(r.name || '')}</b> ${esc(r.email || '')}<div class="muted small">${lbl[r.status] || esc(r.status || '')}${r.at ? ' · ' + new Date(r.at).toLocaleDateString('he-IL') : ''}</div>${r.role ? `<div style="margin-top:4px"><b>מקצוע:</b> ${esc(r.role)}</div>` : ''}${r.msg ? `<div style="margin-top:4px;white-space:pre-wrap"><b>מה כתב/ה:</b> ${esc(r.msg)}</div>` : ''}<div class="row" style="margin-top:6px">${r.status !== 'approved' ? btn(r.id, 'approved', 'אישור', 'pri') : ''}${r.status !== 'blocked' ? btn(r.id, 'blocked', r.status === 'pending' ? 'דחייה' : 'חסימה', 'danger') : ''}</div></div>`).join('') : '<p class="muted small">עוד אין בקשות הצטרפות.</p>';
   box.querySelectorAll('[data-acc]').forEach(b => b.onclick = async () => {
     try { await S.fb.db.collection('access').doc(b.dataset.acc).update({status: b.dataset.st}); toast(b.dataset.st === 'approved' ? 'אושר/ה.' : 'נחסם/ה.'); renderAccessAdmin(); }
     catch (e) { toast('השינוי נכשל. נסו שוב.', 4000); }
@@ -1200,6 +1199,31 @@ async function showAfterCloud() {
   const v = await Store.getMeta('vault');
   if (v && v.wk) { S.vault = v; showUnlock(); } else showWizard(2);
 }
+
+// ---- install offer (Android) ----
+const INST = {ev: null};
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const instDone = () => { try { localStorage.setItem('tt_installed', '1'); } catch (e) {} const b = document.getElementById('instBar'); if (b) b.remove(); };
+function instWanted() {
+  if (!/Android/i.test(navigator.userAgent || '')) return false;
+  if (isStandalone()) { instDone(); return false; }
+  try { if (localStorage.getItem('tt_installed')) return false; const n = +localStorage.getItem('tt_inst_later') || 0; if (n && Date.now() - n < 7 * 864e5) return false; } catch (e) {}
+  return true;
+}
+function showInstBar() {
+  if (!INST.ev || !instWanted() || document.getElementById('instBar')) return;
+  const b = document.createElement('div'); b.id = 'instBar';
+  b.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap');
+  b.innerHTML = '<div style="flex:1 1 180px"><b>להתקין את תיק טיפול בטלפון?</b><div class="small muted">התוכנה תיפתח מאייקון במסך הבית, כמו אפליקציה.</div></div><button type="button" class="pri" id="instYes">התקנה</button><button type="button" id="instNo">לא עכשיו</button>';
+  document.body.appendChild(b);
+  b.querySelector('#instYes').onclick = async () => { const ev = INST.ev; if (!ev) return b.remove(); INST.ev = null; b.remove(); try { ev.prompt(); const r = await ev.userChoice; if (r && r.outcome === 'accepted') instDone(); } catch (e) {} };
+  b.querySelector('#instNo').onclick = () => { try { localStorage.setItem('tt_inst_later', String(Date.now())); } catch (e) {} b.remove(); };
+}
+window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); INST.ev = ev; setTimeout(showInstBar, 1500); });
+window.addEventListener('appinstalled', instDone);
+if (isStandalone()) { try { localStorage.setItem('tt_installed', '1'); } catch (e) {} }
+if ('serviceWorker' in navigator && location.protocol === 'https:') { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
+
 async function boot() {
   const cfg = getFbConfig();
   const forceLocal = ls('tt_use_local') === '1';
